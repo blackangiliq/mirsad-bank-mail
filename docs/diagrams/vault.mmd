@@ -1,0 +1,17 @@
+flowchart TD
+    A["تقرير الفحص مع التوقيت"] --> B["JSON → UTF-8"]
+    K["مفتاح التخزين"] --> G["AES-256-GCM"]
+    B --> G
+    N["قيمة عشوائية من ١٢ بايت"] --> G
+    I["رقم الصف ضمن بيانات التحقق"] --> G
+    G -->|"النص المشفّر والوسم"| D[("SQLite · scans")]
+    D -->|"قراءة الصف"| V["التحقق وفك التشفير بالمفتاح ورقم الصف وقيمة العملية"]
+    V --> F{"هل يطابق الوسم البيانات؟"}
+    F -->|"لا"| E["حجب التقرير المتعذّر توثيقه"]
+    F -->|"نعم"| R["عرض البيانات المقروءة محلياً"]
+    classDef focus fill:#10334a,color:#fff,stroke:#10334a
+    classDef good fill:#def5ee,color:#005747,stroke:#399987
+    classDef warn fill:#ffebea,color:#9e2030,stroke:#d2626a
+    class G,V focus
+    class D,R good
+    class E warn

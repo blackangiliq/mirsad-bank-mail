@@ -35,6 +35,21 @@ code,kbd{display:inline-block;direction:ltr;unicode-bidi:isolate;font:10.3pt Con
 .small{font-size:10.5pt}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
 .pair h2{margin-top:2mm}
+.study h1,.reference h1{font-size:22pt;line-height:1.35}
+.study h3{color:var(--teal);font-size:13.2pt;margin:3.6mm 0 1mm;line-height:1.45}
+.study p{line-height:1.58}
+.qno{color:var(--slate);display:inline-block;min-width:8mm;font-size:11pt}
+.study .aside{margin-top:5mm;font-size:11.3pt}
+.flowshot{display:block;object-fit:contain;max-width:100%;width:auto;max-height:191mm;margin:4mm auto;border:0}
+.reference td:first-child{white-space:normal}
+.study code,.reference code{font-family:Consolas,Arial,monospace}
+.reference h2{font-size:15pt}
+.reference th,.reference td{padding:2.2mm}
+.reference a{text-decoration-thickness:1px}
+.reference .list a{margin-inline-end:2mm}
+.follow{margin-top:4.5mm;border-top:1px solid var(--line);padding-top:3mm}
+.follow p{font-size:11.5pt;margin:1mm 0}
+.follow a{font:10.5pt Consolas,Arial,sans-serif}
 @media print{
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:white}
@@ -49,4 +64,6 @@ code,kbd{display:inline-block;direction:ltr;unicode-bidi:isolate;font:10.3pt Con
   h1{font-size:21pt}
   td,th{padding:5px;overflow-wrap:anywhere}
   code{overflow-wrap:anywhere;max-width:100%}
+  .flowshot{height:auto}
+  .study h1,.reference h1{font-size:20pt}
 }

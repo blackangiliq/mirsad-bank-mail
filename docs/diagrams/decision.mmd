@@ -1,0 +1,21 @@
+flowchart TD
+    A["مؤشرات المرسل والروابط والطلب والاستعجال والمرفقات"] --> B["مجموع القواعد المنطبقة"]
+    W["كلمات الموضوع والنص"] --> C["بايز متعدد الحدود"]
+    B --> S["جمع النقاط وتطبيق سقف ١٠٠"]
+    C -->|"من ٠ إلى ١٥ نقطة"| S
+    S --> H{"الدرجة ٧٠ أو أكثر؟"}
+    H -->|"نعم"| I["خطر مرتفع · يظهر في العزل"]
+    H -->|"لا"| M{"الدرجة ٣٠ أو أكثر؟"}
+    M -->|"نعم"| R["يحتاج مراجعة"]
+    M -->|"لا"| L["خطر منخفض"]
+    I --> Y["تشفير تقرير الفحص وحفظه"]
+    R --> Y
+    L --> Y
+    classDef focus fill:#10334a,color:#fff,stroke:#10334a
+    classDef good fill:#def5ee,color:#005747,stroke:#399987
+    classDef warn fill:#ffebea,color:#9e2030,stroke:#d2626a
+    classDef review fill:#fff2ce,color:#714300,stroke:#d5aa50
+    class S,Y focus
+    class L good
+    class I warn
+    class R review

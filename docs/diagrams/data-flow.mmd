@@ -1,0 +1,21 @@
+flowchart TD
+    A["نص يدوي"] --> W["واجهة فحص البريد"]
+    B["ملف بريد EML"] --> W
+    C["مثال مرفق"] --> W
+    W -->|"POST /api/scan"| F{"هل المدخلات صالحة؟"}
+    F -->|"لا"| E["رسالة خطأ دون حفظ"]
+    F -->|"نعم"| D["استخراج النص والنطاقات وأسماء المرفقات"]
+    D --> R["تطبيق قواعد الكشف"]
+    D --> N["تقدير دلالة الكلمات"]
+    T[("training.csv")] -->|"أول فحص"| N
+    R --> P["تقرير بالدرجة والأسباب"]
+    N --> P
+    P --> V["تشفير التقرير محلياً"]
+    V --> DB[("SQLite")]
+    DB -->|"نجح الحفظ"| U["عرض نتيجة الفحص في المتصفح"]
+    classDef focus fill:#10334a,color:#fff,stroke:#10334a
+    classDef good fill:#def5ee,color:#005747,stroke:#399987
+    classDef warn fill:#ffebea,color:#9e2030,stroke:#d2626a
+    class W,P,U focus
+    class DB,V,T good
+    class E warn
