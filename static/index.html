@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مرصاد | أمن البريد المصرفي</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2"/></symbol>
+    <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8M10 3v6l-7 10q-1 2 2 2h14q3 0 2-2L14 9V3M7 14h10"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5q-2 0-2 2v3m13-5h3q2 0 2 2v3M3 16v3q0 2 2 2h3m13-5v3q0 2-2 2h-3M2 12h20"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14q0 2 2 2h12q2 0 2-2V9zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="type" viewBox="0 0 24 24"><path d="M3 5h18M3 10h14M3 15h18M3 20h10"/></symbol>
+    <symbol id="new" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></symbol>
+    <symbol id="alert" viewBox="0 0 24 24"><path d="m10.3 4.3-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-2.7l-8-14a2 2 0 0 0-3.4 0zM12 10v4m0 3v.2"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14M10 10v7m4-7v7"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap header-row">
+      <div class="brand">
+        <svg width="45" height="49" viewBox="0 0 42 46" fill="none" aria-hidden="true">
+          <path d="M21 2 39 9v13c0 10-9 18-18 22C12 40 3 32 3 22V9z" stroke="#42d6bc" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M11 15h20v14H11zm0 1 10 8 10-8" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/>
+        </svg>
+        <div><strong>مرصاد</strong><small>أمن البريد المصرفي</small></div>
+      </div>
+      <nav aria-label="القائمة الرئيسية">
+        <button data-view="scan" aria-current="page"><svg><use href="#scan"/></svg>فحص البريد</button>
+        <button data-view="history"><svg><use href="#clock"/></svg>السجل المشفّر</button>
+        <button data-view="lab"><svg><use href="#flask"/></svg>مختبر التشفير</button>
+      </nav>
+      <div class="local"><i></i>تشغيل محلي</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="scanView">
+      <div class="title-row">
+        <div>
+          <h1 id="scanTitle">فحص البريد الإلكتروني</h1>
+          <p id="intro">تحقّق من مؤشرات التصيّد في الرسائل المصرفية.</p>
+        </div>
+        <div class="samples" id="samples">
+          <span>فحص مثال</span>
+          <button class="low" data-example="low"><i></i>اعتيادي</button>
+          <button class="review" data-example="review"><i></i>مشبوه</button>
+          <button class="high" data-example="high"><i></i>تصيّد</button>
+        </div>
+        <button id="back" class="secondary" hidden><svg><use href="#back"/></svg>رجوع إلى السجل</button>
+      </div>
+      <div class="columns">
+        <form id="scanForm" class="panel">
+          <div class="panel-head">
+            <h2><svg><use href="#mail"/></svg>بيانات الرسالة</h2>
+            <div class="segments">
+              <button type="button" id="manual" aria-pressed="true"><svg><use href="#type"/></svg>نص</button>
+              <button type="button" id="uploadMode" aria-pressed="false"><svg><use href="#file"/></svg>ملف EML</button>
+            </div>
+          </div>
+          <div class="fields">
+            <div id="addresses" class="addresses">
+              <label id="senderLabel">بريد المُرسِل
+                <input dir="ltr" name="sender" placeholder="alerts@bank.example" maxlength="500" autocomplete="off" spellcheck="false">
+              </label>
+              <label>نطاق المصرف الرسمي
+                <input dir="ltr" name="bank" id="bank" value="bank.example" maxlength="253" required autocomplete="off" spellcheck="false">
+              </label>
+            </div>
+            <label id="subjectLabel">موضوع الرسالة
+              <input name="subject" dir="auto" placeholder="أدخل موضوع البريد الإلكتروني" maxlength="500" autocomplete="off">
+            </label>
+            <label id="bodyLabel">نص الرسالة
+              <textarea name="body" dir="auto" placeholder="الصق محتوى الرسالة هنا…" maxlength="100000" autocomplete="off" spellcheck="false"></textarea>
+            </label>
+            <label hidden id="drop">
+              <svg><use href="#upload"/></svg>
+              <strong id="fileName">اسحب الرسالة هنا أو اختر ملفاً</strong>
+              <span>ملف بريد بصيغة EML حتى 2 ميغابايت</span>
+              <input id="fileInput" name="file" type="file" accept=".eml,message/rfc822" disabled required>
+            </label>
+          </div>
+          <div class="panel-foot">
+            <button id="submitScan" class="primary" type="submit"><svg><use href="#scan"/></svg>فحص الرسالة</button>
+            <span class="note"><svg><use href="#lock"/></svg>يُحفظ الفحص مشفّراً على جهازك</span>
+          </div>
+        </form>
+        <article class="panel" id="mailDetail" hidden>
+          <div class="panel-head">
+            <h2><svg><use href="#mail"/></svg>الرسالة المفحوصة</h2>
+            <button class="secondary" id="newScan"><svg><use href="#new"/></svg>فحص جديد</button>
+          </div>
+          <div class="fields">
+            <div><h3 id="detailSubject" dir="auto"></h3><p id="detailSender" dir="auto"></p></div>
+            <p id="detailBody" dir="auto"></p>
+            <dl id="details"></dl>
+            <details id="savedPreview">
+              <summary>معاينة السجل المشفّر</summary>
+              <h4>بداية النص المشفّر المحفوظ</h4>
+              <code id="storedCipher"></code>
+              <h4>القيمة الفريدة <bdi>(Nonce)</bdi></h4>
+              <code id="storedNonce"></code>
+            </details>
+          </div>
+          <div class="panel-foot">
+            <button id="openLab" class="primary"><svg><use href="#flask"/></svg>فتح في المختبر</button>
+            <span class="note"><svg><use href="#lock"/></svg>محفوظ بتشفير <bdi>AES-256-GCM</bdi></span>
+          </div>
+        </article>
+        <article class="panel result" aria-live="polite">
+          <div class="panel-head">
+            <h2><svg><use href="#scan"/></svg>نتيجة الفحص</h2>
+            <span id="tag" class="tag" hidden></span>
+          </div>
+          <div id="waiting" class="waiting">
+            <svg viewBox="0 0 260 188" class="drawing" fill="none" aria-hidden="true">
+              <circle cx="130" cy="94" r="91" stroke="#deeaed" stroke-dasharray="4 6"/>
+              <circle cx="130" cy="94" r="73" fill="#f1f9f9" stroke="#dfefee"/>
+              <circle cx="130" cy="94" r="56" fill="#dff3f1"/>
+              <path d="M27 107h12m-6-6v12m154-85h12m-6-6v12m31 87h12m-6-6v12M71 155H59m6-6v12" stroke="#74bfb7" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="61" cy="35" r="4" fill="#8fc8cb"/><circle cx="215" cy="65" r="3.5" fill="#0b9285"/>
+              <rect x="76" y="58" width="105" height="73" rx="10" fill="#fff" stroke="#205572" stroke-width="3"/>
+              <path d="m80 63 43 32q6 5 12 0l42-32M80 126l35-36m27 0 35 36" stroke="#205572" stroke-width="3"/>
+              <path d="m172 90 27 11v16q0 23-27 35-27-12-27-35v-16z" fill="#008574" stroke="#fff" stroke-width="4"/>
+              <path d="m161 120 8 8 15-17" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>بانتظار رسالة للفحص</h3>
+            <p>أدخل بيانات الرسالة أو اختر مثالاً جاهزاً<br>لعرض درجة الخطر وأسبابها.</p>
+          </div>
+          <div id="assessment" hidden>
+            <div class="score-row">
+              <div class="gauge">
+                <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="53" stroke="#edf1f5" stroke-width="10"/>
+                  <circle id="arc" cx="60" cy="60" r="53" stroke="currentColor" stroke-width="10" stroke-linecap="round" pathLength="100" transform="rotate(-90 60 60)"/>
+                </svg>
+                <strong id="score"></strong>
+              </div>
+              <div><h3 id="verdict"></h3><p id="advice"></p></div>
+            </div>
+            <div class="breakdown" id="breakdown"></div>
+            <h3>أسباب التصنيف</h3>
+            <ul id="reasons"></ul>
+            <p class="hint">الدرجة مؤشر تعليمي من 100، ولا تمثّل نسبة احتمال الاحتيال.</p>
+          </div>
+          <div class="legend">
+            <span class="low"><i></i>منخفض <bdi>0–29</bdi></span>
+            <span class="review"><i></i>مراجعة <bdi>30–69</bdi></span>
+            <span class="high"><i></i>مرتفع <bdi>70–100</bdi></span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="historyView" hidden>
+      <div class="title-row">
+        <div><h1>السجل المشفّر</h1><p>راجع الفحوصات المحفوظة على هذا الجهاز.</p></div>
+        <div class="segments">
+          <button id="all" aria-pressed="true">كل الفحوصات</button>
+          <button id="quarantine" aria-pressed="false"><svg><use href="#shield"/></svg>العزل</button>
+        </div>
+      </div>
+      <p id="damage" class="error" hidden></p>
+      <div class="panel">
+        <div class="panel-head">
+          <h2><svg><use href="#clock"/></svg><span id="count"></span></h2>
+          <button class="secondary" id="historyNew"><svg><use href="#new"/></svg>فحص جديد</button>
+        </div>
+        <div id="entries"></div>
+      </div>
+      <p class="below">العزل هنا تصنيف محلي للرسائل مرتفعة الخطر. لا يتصل مرصاد بصندوق بريدك.</p>
+    </section>
+    <section id="labView" hidden>
+      <div class="title-row">
+        <div><h1>مختبر التشفير</h1><p>جرّب التشفير وكشف التعديل على نسخة مؤقتة من الفحص.</p></div>
+        <button id="labNew" class="secondary"><svg><use href="#new"/></svg>فحص جديد</button>
+      </div>
+      <div class="columns">
+        <form class="panel" id="labForm">
+          <div class="panel-head"><h2><svg><use href="#flask"/></svg>إعداد التجربة</h2></div>
+          <div class="fields">
+            <label>الفحص المحفوظ<select id="choice" required></select></label>
+            <label class="option">
+              <input type="checkbox" id="chaos">
+              <span>خلط فوضوي قبل التشفير<small>تبديل ترتيب البايتات وإخفاؤها بعملية XOR باستخدام خريطة لوجستية، ثم تشفيرها بـ AES. خطوة بحثية للمقارنة.</small></span>
+            </label>
+            <label class="option">
+              <input type="checkbox" id="tamper">
+              <span>تعديل بايت واحد بعد التشفير<small>محاكاة العبث بالنسخة التجريبية قبل محاولة فكّ التشفير.</small></span>
+            </label>
+          </div>
+          <div class="panel-foot">
+            <button class="primary" id="runLab" type="submit"><svg><use href="#flask"/></svg>تنفيذ التجربة</button>
+            <span class="note"><svg><use href="#lock"/></svg>السجل الأصلي محفوظ</span>
+          </div>
+        </form>
+        <article class="panel" aria-live="polite">
+          <div class="panel-head"><h2><svg><use href="#shield"/></svg>التحقّق من سلامة البيانات</h2><bdi class="algorithm">AES-256-GCM</bdi></div>
+          <p class="empty" id="labPlaceholder"></p>
+          <div id="labResults" class="fields" hidden>
+            <div id="labStatus" class="verification"><svg><use id="verifiedIcon" href="#check"/></svg><strong id="verified"></strong></div>
+            <div id="mixLine"><h4>بداية البيانات بعد الخلط</h4><code id="shuffled"></code></div>
+            <div><h4>بداية النص المشفّر</h4><code id="cipher"></code></div>
+            <div><h4>القيمة الفريدة <bdi>(Nonce)</bdi></h4><code id="nonce"></code></div>
+            <div class="breakdown" id="stats"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">الطالبان احمد الباقر وعمر قبيس، بإشراف الدكتورة اخلاص خلف</footer>
+  <dialog id="confirmDelete" aria-labelledby="deleteTitle">
+    <h2 id="deleteTitle">حذف الفحص من السجل؟</h2>
+    <p>تُحذف النسخة المحفوظة نهائياً من هذا الجهاز.</p>
+    <form method="dialog">
+      <button value="cancel" class="secondary" autofocus>إلغاء</button>
+      <button value="delete" class="primary danger">حذف الفحص</button>
+    </form>
+  </dialog>
+</body>
+</html>

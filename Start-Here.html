@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصاد — التشغيل وشرح المشروع</title>
+<style>
+@font-face{font-family:Tajawal;src:url(static/tajawal.ttf)}
+@font-face{font-family:Tajawal;font-weight:700;src:url(static/tajawal-bold.ttf)}
+*{box-sizing:border-box}
+body{font:18px/1.8 Tajawal,Arial,sans-serif;margin:0;color:#152f46;background:#f3f7fa}
+nav{background:#102940;display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;padding:14px}
+nav a{color:white;font-weight:bold;text-decoration:none}
+main{max-width:990px;margin:0 auto;padding:clamp(16px,4vw,54px);background:white;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.35}h1{font-size:1.8em}h2{color:#00796b;margin-top:1.5em;border-bottom:1px solid #cddde2;padding-bottom:8px}
+img{width:100%;display:block;margin:1.4em auto;border:1px solid #cbdae3;border-radius:9px}
+a{color:#006f65;text-underline-offset:4px}code{font:0.87em/1.7 Consolas,monospace;background:#edf3f7;color:#123c57;direction:ltr;unicode-bidi:isolate}
+pre{background:#edf3f7;padding:16px;direction:ltr;text-align:left;white-space:pre-wrap}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.94em}
+th,td{padding:9px 12px;border-bottom:1px solid #d4e0e7;vertical-align:top}
+th{background:#15364e;color:white}tr:nth-child(even){background:#f2f8f8}
+li{margin-block:8px}li::marker{color:#00796b;font-weight:bold}
+#flow{border-top:4px solid #006f65;margin-top:3em;padding-top:1em}
+@media (max-width:600px){body{font-size:16px}th,td{padding:8px 4px}nav{gap:4px 16px}}
+@media print{nav{display:none}main{max-width:none;padding:0}img, tr{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head><body id="start">
+<nav><a href="#start">التشغيل</a><a href="#flow">الشرح التفصيلي</a><a href="docs/student-guide.pdf">دليل الطالب</a>
+<a href="docs/supervisor-guide.pdf">وثيقة المشرفة</a><a href="http://127.0.0.1:8765">فتح مرصاد بعد تشغيله</a></nav>
+<main><div dir="rtl">
+<h1>مرصاد — كشف التصيّد في البريد المصرفي</h1>
+<p><strong>A Cybersecurity Framework for Phishing Email Detection in Online Banking Systems</strong></p>
+<p>مشروع تخرج من إعداد <strong>احمد الباقر وعمر قبيس</strong> بإشراف <strong>الدكتورة اخلاص خلف</strong>.</p>
+<p>يفحص مرصاد الرسالة على جهازك، ويبيّن المؤشرات التي رفعت درجة الخطر. يحفظ النص المستخرج والنتيجة بتشفير <strong>AES-256-GCM</strong>. في المختبر تستطيع مقارنة التشفير وحده بإضافة خلط فوضوي، ثم تغيير بايت واحد ومشاهدة رفض النسخة المعدّلة.</p>
+<p><strong><a href="https://github.com/blackangiliq/mirsad-bank-mail/releases/latest/download/Mirsad-Windows-x64.zip">تحميل الحزمة الكاملة لنظام Windows ‏64 بت</a></strong><br />
+<a href="docs/student-guide.pdf">دليل الطالب المصوّر</a> · <a href="docs/supervisor-guide.pdf">وثيقة المشرفة</a> · <a href="#flow">شرح تدفق التطبيق والملفات والدوال</a> · <a href="https://github.com/blackangiliq/mirsad-bank-mail/archive/refs/heads/main.zip">تحميل الشيفرة المصدرية</a></p>
+<p><img src="docs/images/scan.png" alt="شاشة فحص البريد الرئيسية في مرصاد" /></p>
+<h2>شغّل المشروع في قاعة العرض</h2>
+<ol>
+<li>نزّل <strong>حزمة Windows</strong> من الرابط أعلاه أو من <a href="https://github.com/blackangiliq/mirsad-bank-mail/releases/latest">صفحة الإصدارات</a>. اختر ملف <code>Mirsad-Windows-x64.zip</code> الذي يحتوي البرنامج الجاهز والأمثلة والشيفرة والدليلين.</li>
+<li>اضغط بزر الفأرة الأيمن على الملف، واختر <strong>استخراج الكل</strong> إلى مجلد تملك صلاحية الكتابة فيه، مثل سطح المكتب.</li>
+<li>افتح <strong><code>Mirsad.exe</code></strong> بنقرتين. اترك النافذة التي تظهر مفتوحة أثناء العرض. تفتح الواجهة تلقائياً في المتصفح. إذا لم تفتح، انتقل إلى <a href="http://127.0.0.1:8765">عنوان التطبيق المحلي</a> على الجهاز نفسه.</li>
+<li>اضغط <strong>اعتيادي</strong>. ستظهر نتيجة الفحص وتُحفظ تلقائياً. جرّب <strong>مشبوه</strong> ثم <strong>تصيّد</strong> وافتح <strong>السجل المشفّر</strong>.</li>
+<li>لإيقاف التطبيق اضغط <code>Ctrl+C</code> داخل نافذة البرنامج. إغلاق تبويب المتصفح وحده لا يوقف الخادم. افتح البرنامج من المجلد نفسه لاسترجاع السجل.</li>
+</ol>
+<p>تعمل الحزمة بعد تنزيلها دون إنترنت أو تثبيت Python أو إنشاء حساب. افتح <code>Start-Here.html</code> لقراءة الشرح دون اتصال. يضم ملف <strong>Code → Download ZIP</strong> من GitHub الشيفرة والوثائق فقط. طريقة تشغيل الشيفرة موضّحة أدناه.</p>
+<h2>الفكرة من خلال ثلاث رسائل</h2>
+<p>يستطيع المصرف أن يحذّر العميل من مشاركة رمز التحقق، وقد تطلب رسالة منتحلة إرسال الرمز. تظهر كلمة OTP في الحالتين. لهذا يفحص النظام صيغة الطلب والنطاق والروابط ومؤشرات أخرى، ثم يشرح سبب النتيجة.</p>
+<table>
+<thead>
+<tr>
+<th>المثال</th>
+<th>ما الذي حدث في العرض؟</th>
+<th>القرار</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="examples/low.eml">اعتيادي</a></td>
+<td>كشف حساب وتذكير بعدم مشاركة الرمز، من نطاق المصرف التجريبي</td>
+<td>٠ من ١٠٠، خطر منخفض</td>
+</tr>
+<tr>
+<td><a href="examples/review.eml">مشبوه</a></td>
+<td>إشعار اعتيادي وصل من نطاق آخر</td>
+<td>٣٠ من ١٠٠، يحتاج مراجعة</td>
+</tr>
+<tr>
+<td><a href="examples/high.eml">تصيّد</a></td>
+<td>طلب الرمز فوراً من عنوان خارج النطاق</td>
+<td>١٠٠ من ١٠٠، عزل محلي</td>
+</tr>
+</tbody>
+</table>
+<p>الأمثلة ملفات بريد فعلية بمحتوى مصطنع. يقرأها المحرّك ويحسِب نتائجها عند النقر. يَستخدم كلّ مثال النطاق <code>bank.example</code> تلقائياً.</p>
+<p><img src="docs/images/history.png" alt="الرسائل الثلاث بعد فحصها" /></p>
+<h2>كيف تفحص رسالة من جهازك؟</h2>
+<ul>
+<li><strong>نص</strong> — أدخل نطاق المصرف الرسمي كما تعرفه من مصدر موثوق، مثل <code>bank.example</code>، دون رابط أو مسار. أدخل عنوان المرسل والموضوع والنص، ثم اضغط <strong>فحص الرسالة</strong>. يكفي موضوع أو نص للتحليل، وغياب عنوان مرسل صالح يضيف مؤشراً للمراجعة.</li>
+<li><strong>ملف EML</strong> — اختر تبويب الملف، حدّد النطاق المرجعي، ثم اسحب ملفاً أو اختره. استخدم <code>examples/low.eml</code> للتجربة. الحد الأعلى ٢٬٠٩٧٬١٥٢ بايت. يستطيع المحلّل قراءة عنوان الرد وأسماء المرفقات والروابط المضمّنة حين تتوافر.</li>
+<li><strong>حدود الإدخال</strong> — ٥٠٠ حرف للمرسل و٥٠٠ للموضوع و١٠٠ ألف للنص. يدعم المحرّك أنماطاً عربية وإنجليزية. تُعرض الروابط كنص فقط، ولا تُفتح المرفقات أو تُرسل الرسالة إلى خدمة خارجية.</li>
+</ul>
+<p><img src="docs/images/upload.png" alt="رفع ملف بريد محفوظ" /></p>
+<h2>تدفّق التطبيق</h2>
+<ol>
+<li>يقدّم <code>app.py</code> الواجهة والخطوط محلياً عبر <code>127.0.0.1:8765</code>. يرسل <code>static/app.js</code> بيانات الفحص إلى <code>POST /api/scan</code>.</li>
+<li>يستخرج <code>detector.py</code> المرسل والموضوع والنص والنطاقات وأسماء المرفقات. تجري المعالجة في الذاكرة قبل تشفير التقرير.</li>
+<li>تسجّل كل قاعدة سببها ونقاطها مرّة واحدة. يبدأ نموذج <strong>Multinomial Naive Bayes</strong> مع أول فحص ويتعلّم من ٤٠ نصاً مصطنعاً بالتساوي بين الفئتين. يضيف بين ٠ و١٥ نقطة استناداً إلى الكلمات ولا يتدرّب تلقائياً على بريد المستخدم.</li>
+<li>تجمع الدالة <code>_score</code> نقاط القواعد والنموذج بحد أعلى ١٠٠. أقل من ٣٠ خطر منخفض، ومن ٣٠ إلى ٦٩ مراجعة، وابتداءً من ٧٠ خطر مرتفع. هذه عتبات تعليمية ودرجة ترتيب للمخاطر، ولا تمثل احتمالاً إحصائياً.</li>
+<li>يشفّر <code>vault.py</code> التقرير ويحفظه في SQLite ثم يعيد النتيجة للواجهة. عند فتح السجل يتحقّق من سلامة كل صف ويفك تشفيره محلياً. يمكن فتح تفاصيله أو حذفه بعد التأكيد.</li>
+<li>يعرض <strong>العزل</strong> السجلات مرتفعة الخطر دون تغيير الرسالة في صندوق البريد. ينفذ المختبر عمليات منفصلة على نسخة مؤقتة.</li>
+</ol>
+<p>في مثال التصيّد يضيف طلب الرمز ٧٠ نقطة واختلاف المرسل ٣٠ والاستعجال ١٥. مع ١٥ من نموذج النص يصبح المجموع ١٣٠. يظهر العداد ١٠٠ بعد تطبيق السقف. افتح <strong>معاينة السجل المشفّر</strong> لمشاهدة بداية النص المشفّر المحفوظ وقيمة <code>Nonce</code>.</p>
+<p><img src="docs/images/high.png" alt="أسباب التصنيف ومعاينة سجل مشفر" /></p>
+<p><a href="docs/images/low.png">نتيجة الخطر المنخفض</a> · <a href="docs/images/review.png">نتيجة المراجعة</a> · <a href="docs/images/quarantine.png">عرض العزل</a> · <a href="#flow">القواعد الثماني وحساب النموذج وعقود API</a></p>
+<h2>حماية السجل والمختبر الفوضوي</h2>
+<p>ينشئ التطبيق بجوار البرنامج مجلد <code>data</code>. يحفظ فيه <code>mirsad.db</code> ومعه ملف <code>secret.key</code> منفصل للمفتاح. في Windows يحمي <a href="https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata">DPAPI</a> المفتاح بحساب المستخدم. في الأنظمة الأخرى يُحفظ ملف المفتاح بصلاحيات المالك <code>0600</code>. يخزن جدول <code>scans</code> رقم الصف و<code>Nonce</code> بطول ١٢ بايت والبيانات المشفّرة مع وسم التحقّق. يرتبط وسم التحقّق أيضاً برقم الصف.</p>
+<p>يحمي <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">AES-GCM</a> التقرير عند التخزين. لا يُحفظ ملف EML الخام أو محتوى المرفقات في السجل. احتفظ بملف المفتاح والقاعدة معاً في مكان خاص وعلى حساب Windows الأصلي. فقدان المفتاح يمنع استعادة الفحوصات. عند نقل المشروع للطلاب وزّع الحزمة الأصلية التي لا تتضمن <code>data</code>.</p>
+<h3>تجربة لمدة دقيقة</h3>
+<p>افتح تقريراً واختر <strong>فتح في المختبر</strong> ثم اضغط <strong>تنفيذ التجربة</strong> بعد كل تغيير.</p>
+<table>
+<thead>
+<tr>
+<th>الخلط الفوضوي</th>
+<th>تعديل بايت</th>
+<th>ما الذي يُعرض؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>معطّل</td>
+<td>معطّل</td>
+<td>تشفير AES-GCM واستعادة التقرير مطابقاً للأصل</td>
+</tr>
+<tr>
+<td>مفعّل</td>
+<td>معطّل</td>
+<td>خلط ثم تشفير، وبعد فكّه عكس الخلط والتحقّق من التطابق</td>
+</tr>
+<tr>
+<td>أي حالة</td>
+<td>مفعّل</td>
+<td>تغيير بت واحد في البايت الأول ورفض النسخة عند التحقّق</td>
+</tr>
+</tbody>
+</table>
+<p><img src="docs/images/lab.png" alt="نجاح الاستعادة بعد الخلط والتشفير" /></p>
+<p>تولّد الخريطة اللوجستية <code>x′ = 3.99 × x × (1 − x)</code> ترتيباً للبايتات وقناع <code>XOR</code>. تبقى المعلومات اللازمة لعكس الخلط في ذاكرة التجربة. يستخدم المختبر مفتاح AES مؤقتاً مستقلاً لكل محاولة. قارن زمن التنفيذ لعدة محاولات على التقرير نفسه. الخلط تجربة بحثية، ولا يثبت اختلاف شكل الناتج أو زمنه زيادة الأمان. تناقش <a href="https://pubmed.ncbi.nlm.nih.gov/37452044/">دراسة الدورات العددية في الأنظمة الفوضوية</a> أثر الدقة المحدودة للحاسوب.</p>
+<p><img src="docs/images/tamper.png" alt="رفض النسخة المؤقتة بعد تغيير بايت" /></p>
+<h2>تشغيل نسخة المصدر وتعديلها</h2>
+<p>للعرض المباشر استخدم البرنامج الجاهز. لتعديل الكود استخدم Python 3.12 مع pip واتصالاً لتثبيت المكتبات في أول مرة. تتيح الحزمة الكاملة أيضاً تحرير ملفات المصدر. بعد التحرير شغّل المصدر مباشرة أو أعد بناء الملف التنفيذي ليشمل التغييرات.</p>
+<p>على Windows افتح <code>Run.bat</code> من مجلد المشروع. ينشئ بيئة <code>.venv</code> ويثبت مكتبات <code>requirements.txt</code> أول مرة. للتثبيت اليدوي من PowerShell استخدم الأوامر التالية. إذا نزّلت المجلد مسبقاً، افتح الطرفية داخله وابدأ من أمر إنشاء البيئة.</p>
+</div>
+<pre><code class="language-powershell">git clone https://github.com/blackangiliq/mirsad-bank-mail.git
+Set-Location mirsad-bank-mail
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+</code></pre>
+<div dir="rtl">
+<p>في Linux أو macOS، افتح الطرفية في مجلد المشروع واستخدم الأوامر التالية مع Python 3.12.</p>
+</div>
+<pre><code class="language-bash">python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python app.py
+</code></pre>
+<div dir="rtl">
+<p>لبناء برنامج Windows مجدداً، افتح <code>build.bat</code> على Windows ‏64 بت. يثبّت PyInstaller ويُنتج <code>dist/Mirsad.exe</code>. تُدمج ملفات الواجهة والتدريب والأمثلة الثلاثة. يُنشئ البرنامج مجلد بياناته بجوار النسخة المشغّلة. يمكنك تشغيل <code>python app.py --no-browser</code> من بيئة المشروع لفتح عنوان التطبيق يدوياً.</p>
+<h2>خريطة الملفات</h2>
+<table>
+<thead>
+<tr>
+<th>الملفات</th>
+<th>وظيفتها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="app.py">app.py</a></td>
+<td>بدء الخادم، التحقق من الطلبات، الفحص والسجل والحذف والمختبر</td>
+</tr>
+<tr>
+<td><a href="detector.py">detector.py</a> و<a href="training.csv">training.csv</a></td>
+<td>استخراج الخصائص وحساب القواعد وتعلّم أوزان الكلمات من النصوص المرفقة</td>
+</tr>
+<tr>
+<td><a href="vault.py">vault.py</a></td>
+<td>إنشاء المفتاح وحمايته، تخزين التقارير، فكّها والتحقّق منها، وتجارب الخلط والتعديل</td>
+</tr>
+<tr>
+<td><a href="static/index.html">index.html</a> و<a href="static/app.css">app.css</a> و<a href="static/app.js">app.js</a></td>
+<td>عناصر الشاشات وتنسيقها وسلوك الأزرار وتبادل البيانات</td>
+</tr>
+<tr>
+<td><a href="static/">مجلد الواجهة</a></td>
+<td>يحتوي أيضاً على خط Tajawal العادي والعريض مع <a href="static/OFL.txt">رخصة الخط</a></td>
+</tr>
+<tr>
+<td><a href="examples/">examples</a></td>
+<td>رسائل اعتيادية ومشبوهة وعالية الخطر بصيغة EML</td>
+</tr>
+<tr>
+<td><a href="Run.bat">Run.bat</a> و<a href="build.bat">build.bat</a> و<a href="requirements.txt">requirements.txt</a></td>
+<td>التشغيل من المصدر، بناء برنامج Windows، وإصدارات المكتبات</td>
+</tr>
+<tr>
+<td><a href=".gitignore">.gitignore</a></td>
+<td>استبعاد البيانات المحلية والمفاتيح والبيئة وملفات البريد الشخصية من Git</td>
+</tr>
+<tr>
+<td><a href="docs/">docs</a> و<code>Start-Here.html</code></td>
+<td>الصور والدليلان بصيغة PDF ومصدرهما القابل للتعديل وتنسيق الطباعة وشرح التطبيق محلياً</td>
+</tr>
+</tbody>
+</table>
+<p>يوضّح <a href="#flow">الدليل التفصيلي</a> محتوى كل ملف ومسؤوليته، وسير الطلب من الزر إلى قاعدة البيانات، ومسارات واجهة البرمجة وحقولها ورسائل الخطأ.</p>
+<h2>حلّ مشكلات التشغيل</h2>
+<table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>الإجراء</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>لا تظهر الواجهة</td>
+<td>تأكد أن نافذة التشغيل باقية ثم افتح <code>http://127.0.0.1:8765</code> بالمتصفح. فتح <code>static/index.html</code> وحده لا يشغّل الخادم.</td>
+</tr>
+<tr>
+<td>تعذّر حجز المنفذ 8765</td>
+<td>استخدم النسخة المفتوحة أو أوقف نسختك السابقة أولاً عبر <code>Ctrl+C</code>.</td>
+</tr>
+<tr>
+<td>لم يعمل أمر Python</td>
+<td>استخدم حزمة Windows الجاهزة أو ثبّت <a href="https://www.python.org/downloads/">Python</a> مع إضافته إلى PATH ثم أعد فتح الطرفية.</td>
+</tr>
+<tr>
+<td>لا يظهر فحص سابق</td>
+<td>افتح النسخة نفسها من مجلدها الأصلي بالحساب نفسه. تحقق من وجود القاعدة ومفتاحها معاً.</td>
+</tr>
+<tr>
+<td>رفض ملف بريد</td>
+<td>اختر ملف EML حقيقياً يحتوي ترويسات ونصاً ضمن الحد المسموح. يمكن استخدام الإدخال اليدوي عند توفر النص وحده.</td>
+</tr>
+</tbody>
+</table>
+<h2>حدود النتائج</h2>
+<p>البرنامج مخصّص لحاسوب موثوق ومستخدم واحد. لا توجد حسابات دخول داخلية، ومن يملك الوصول للتطبيق أثناء عمله يستطيع قراءة السجل. يقارن التطبيق العناوين ولا يثبت هوية المرسل عبر SPF أو DKIM أو DMARC. يفحص أسماء المرفقات دون تحليل الملفات نفسها. قد يخطئ في صياغات غير مألوفة. لم تُقَس الدقة على عينة مصرفية مستقلة. تشمل وثيقة المشرفة خطة قياس الإنذارات الخاطئة والرسائل الفائتة ومقارنة القواعد بالنموذج.</p>
+</div>
+<section id="flow"><h1>مرصاد | كيف تنتقل الرسالة من شاشة الفحص إلى السجل؟</h1>
+<p>يدور المشروع حول سؤالين مختلفين. <strong>هل تظهر على الرسالة مؤشرات تصيّد؟</strong> يجيب محرّك الكشف عن هذا السؤال. <strong>كيف نحمي الرسالة ونتيجة الفحص بعد حفظهما؟</strong> تتولى وحدة التشفير هذه المهمة. يعمل المتصفح والخادم وقاعدة البيانات على الجهاز نفسه.</p>
+<p>للتثبيت والتشغيل راجع <a href="#start">الصفحة الرئيسية</a>. ولتحضير العرض توجد نسختان مصوّرتان، <a href="docs/student-guide.pdf">دليل الطالب</a> و<a href="docs/supervisor-guide.pdf">وثيقة المشرفة</a>.</p>
+<h2>تجربة تشرح الفكرة في ثلاث رسائل</h2>
+<p>من شاشة <strong>فحص البريد</strong> اضغط أزرار الأمثلة الثلاثة بالتتابع. يستخدم الخادم نطاق المصرف التجريبي <code>bank.example</code> تلقائياً لكل مثال، مهما كانت قيمة حقل النطاق في النموذج. قارن الجزء الذي يلي علامة <code>@</code> في عنوان المرسل بهذا النطاق حتى لو ظهر اسم المصرف نفسه في كل مرة.</p>
+<table>
+<thead>
+<tr>
+<th>الرسالة</th>
+<th>ما الذي يستحق الانتباه؟</th>
+<th>ما الذي توضّحه للجنة؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="examples/low.eml">كشف الحساب الشهري</a></td>
+<td>المرسل من <code>bank.example</code>، والرسالة تحذّر من مشاركة الرمز.</td>
+<td>وجود كلمة <code>OTP</code> وحده لا يعني أن الرسالة تطلب الرمز.</td>
+</tr>
+<tr>
+<td><a href="examples/review.eml">إشعار بمواعيد الفرع</a></td>
+<td>المحتوى اعتيادي، لكن المرسل من <code>other.example</code>.</td>
+<td>اختلاف النطاق يستحق المراجعة حتى مع نص عادي.</td>
+</tr>
+<tr>
+<td><a href="examples/high.eml">طلب رمز التحقق</a></td>
+<td>المرسل من <code>other.example</code>، والرسالة تطلب إرسال الرمز فوراً.</td>
+<td>اجتماع طلب معلومة حسّاسة مع الاستعجال واختلاف النطاق يرفع درجة الخطر.</td>
+</tr>
+</tbody>
+</table>
+<p>بعد فحص الرسالة الثالثة، اختر <strong>فتح في المختبر</strong> ثم جرّب تغيير البيانات. فرّق أثناء الشرح بين <strong>نتيجة فحص الرسالة</strong> و<strong>نتيجة التحقق من سلامة البيانات</strong>. قد تكون الرسالة عالية الخطورة ومع ذلك تجتاز التحقق إذا بقيت النسخة المشفّرة سليمة.</p>
+<h2>رحلة الرسالة داخل الجهاز</h2>
+<ol>
+<li>تستدعي <code>main</code> في <a href="app.py">app.py</a> الدالة <code>create_app</code> لتهيئة الخزنة ومسارات الخادم، ثم تفتح المتصفح على العنوان المحلي <code>http://127.0.0.1:8765</code>. يرسل الخادم صفحة الواجهة وملفات التنسيق والبرمجة والخطوط إلى المتصفّح.</li>
+<li>يختار المستخدم مثالاً جاهزاً، أو يحدّد نطاق المصرف ويرفع ملف بريد أو يُدخل البيانات يدوياً. ترسل الواجهة المدخلات إلى <code>POST /api/scan</code>.</li>
+<li>يقرأ الخادم بيانات الرسالة ويمرّرها إلى محرّك الكشف. تستخدم <code>MemoryRequest</code> ذاكرة الجهاز لاستقبال الملف المرفوع. يجري التحليل على محتوى مقروء قبل تشفيره للحفظ.</li>
+<li>يحصل الخادم على الدرجة والتصنيف والأسباب. يحفظ السجل محلياً ويعيد النتيجة للعرض.</li>
+<li>عند فتح السجل، تطلب الواجهة ملخصات الفحوصات. وعند اختيار فحص تطلب تفاصيله برقم التعريف <code>id</code>. استرجاع النتيجة المحفوظة يتيح مراجعة الفحص السابق دون إعادة تحليل الرسالة.</li>
+<li>في <strong>السجل المشفّر</strong> يعرض زر <strong>العزل</strong> الفحوصات مرتفعة الخطر فقط. لا يتصل مرصاد بصندوق البريد، ولا ينقل الرسالة من بريد المستخدم. عند تأكيد حذف فحص ترسل الواجهة طلباً منفصلاً يحمل معرّفه.</li>
+</ol>
+<h3>تتبّع نقرة واحدة في الشيفرة</h3>
+<p>لفهم ما يحدث عند الضغط على <strong>فحص الرسالة</strong>، ابدأ من <code>form.onsubmit</code> في <a href="static/app.js">app.js</a>. ترسل <code>scanMessage</code> حقول النموذج عبر <code>api</code>، بينما تمنع <code>run</code> تكرار الإرسال أثناء الانتظار. على الخادم تستقبل <code>scan</code> الطلب، وتختار دالة التحليل، ثم تستدعي <code>vault.save</code>. بعد عودة الرد تتولى <code>displayResult</code> عرض البيانات والأسباب كنص عبر <code>textContent</code> حتى لو احتوت الرسالة على وسوم أو روابط.</p>
+<p>يمكن إيقاف الخادم بالضغط على <code>Ctrl+C</code> في نافذة تشغيله. إغلاق تبويب المتصفّح وحده يبقي الخادم عاملاً. عند التشغيل التالي يقرأ البرنامج السجل السابق من مجلد البيانات نفسه.</p>
+<h2>كيف يحسب مرصاد درجة الخطر؟</h2>
+<h3>قراءة البريد</h3>
+<p>في <a href="detector.py">detector.py</a> مساران يلتقيان عند الدالة <code>_score</code>.</p>
+<ul>
+<li>تستقبل <code>analyze</code> حقول الإدخال اليدوي. عند اكتشاف محتوى <code>HTML</code> يستخرج المحلّل النص والوجهات دون عرض الصفحة الأصلية.</li>
+<li>تقرأ <code>analyze_eml</code> الملف المرفوع أو المثال الجاهز. تستخرج المرسل والموضوع وعنوان الرد إن وُجد. تفحص نسختي النص العادي و<code>HTML</code> وتجمع أسماء المرفقات دون تشغيلها. لهذا قد يكشف الملف مؤشرات تضيع عند نسخ النص وحده.</li>
+</ul>
+<p>توحّد <code>normalize</code> صور الألف وتحذف التشكيل والتطويل وتحوّل الأحرف الإنجليزية إلى صغيرة. يقارن المحرّك نطاق المرسل ووجهات الروابط بنطاق المصرف أو نطاقاته الفرعية. تتم المقارنة داخل الجهاز دون فتح الروابط. تطابق العنوان وحده لا يثبت هوية المرسل.</p>
+<h3>نقاط القواعد</h3>
+<p>يضيف المحرّك نقاط كل قاعدة تنطبق مرة واحدة ويكتب السبب مع النقاط. مثال ذلك أن وجود ثلاثة روابط خارجية يعطي ٢٥ نقطة لهذه القاعدة.</p>
+<table>
+<thead>
+<tr>
+<th>المؤشر</th>
+<th style="text-align:right">النقاط</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>طلب إرسال بيانات حسّاسة أو إدخالها</td>
+<td style="text-align:right">٧٠</td>
+</tr>
+<tr>
+<td>غياب عنوان مرسل صالح أو اختلاف نطاق المرسل عن المصرف</td>
+<td style="text-align:right">٣٠</td>
+</tr>
+<tr>
+<td>اختلاف نطاق الرد عن نطاق المرسل</td>
+<td style="text-align:right">٢٠</td>
+</tr>
+<tr>
+<td>وجود وجهة رابط خارج نطاق المصرف</td>
+<td style="text-align:right">٢٥</td>
+</tr>
+<tr>
+<td>اختلاف النطاق المكتوب على رابط عن وجهته الفعلية</td>
+<td style="text-align:right">٣٥</td>
+</tr>
+<tr>
+<td>رابط ينتمي إلى إحدى خدمات الاختصار المعروفة للمحرّك</td>
+<td style="text-align:right">١٥</td>
+</tr>
+<tr>
+<td>استعجال أو تهديد بتعليق الحساب</td>
+<td style="text-align:right">١٥</td>
+</tr>
+<tr>
+<td>امتداد مرفق موجود ضمن قائمة الحذر</td>
+<td style="text-align:right">٣٥</td>
+</tr>
+</tbody>
+</table>
+<p>تبحث <code>requests_secret</code> عن فعل طلب يتبعه تعبير يدل على معلومة حسّاسة في الجملة نفسها، وتتجاهل صيغ نفي معروفة مثل «لا تشارك». لذلك لا تحصل رسالة التذكير الأمني على ٧٠ نقطة لمجرّد ذكر كلمة «رمز». وقد تفوت القاعدة صياغة مختلفة عن الأنماط المبرمجة.</p>
+<h3>نقاط نموذج النص</h3>
+<p>تحسب <code>train</code> عند أول فحص أوزان الكلمات في <a href="training.csv">training.csv</a> وتحتفظ بها في الذاكرة. تستخدم نموذج <strong>Multinomial Naive Bayes</strong> بفئتين متساويتي الاحتمال في البداية. تعدّ تكرارات الكلمات في كل فئة وتضيف واحداً لكل عدّاد لتجنّب احتمال الصفر. الكلمة الأكثر شيوعاً نسبياً في فئة الخطر المرتفع تحصل على وزن موجب والعكس صحيح.</p>
+<p>تجمع <code>model_points</code> أوزان كلمات الموضوع والنص. الكلمة غير المعروفة وزنها صفر. يمكن للنموذج أن يضيف من صفر إلى ١٥ نقطة، ولا يحذف نقاط القواعد. الفحص الجديد لا يضيف عيّنات تدريب تلقائياً. عند تعديل ملف التدريب في نسخة المصدر أعد تشغيل التطبيق ليقرأ التعديل.</p>
+<h3>التصنيف النهائي</h3>
+<p>يجمع المحرّك <code>rules</code> و<code>model</code> ويضع سقفاً قدره ١٠٠ للمجموع. الفئة الوسطى قرار مبني على الدرجة، لذلك يحتوي ملف التدريب على فئتين وتظهر في الواجهة ثلاث نتائج.</p>
+<table>
+<thead>
+<tr>
+<th>الدرجة</th>
+<th>التصنيف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>٠ إلى ٢٩</td>
+<td>منخفض <code>low</code></td>
+</tr>
+<tr>
+<td>٣٠ إلى ٦٩</td>
+<td>يحتاج مراجعة <code>review</code></td>
+</tr>
+<tr>
+<td>٧٠ إلى ١٠٠</td>
+<td>مرتفع <code>high</code></td>
+</tr>
+</tbody>
+</table>
+<p>في مثال <strong>تصيّد</strong> تجتمع ٧٠ نقطة لطلب الرمز، و٣٠ لاختلاف نطاق المرسل، و١٥ للاستعجال. مجموع القواعد ١١٥ نقطة، فتظهر الدرجة ١٠٠ حتى قبل احتساب أي زيادة من النموذج. هذه الدرجة <strong>مؤشر تعليمي</strong>. لا تعبّر عن احتمال إحصائي للاحتيال، ولا تكفي أمثلة العرض الثلاثة لقياس دقة النظام على بريد مصرفي حقيقي.</p>
+<h2>ماذا يحفظ التطبيق على القرص؟</h2>
+<p>ينشئ <a href="vault.py">vault.py</a> ملفين في مجلد <code>data</code> بجوار البرنامج. لا يحتاج الطالب إلى إنشائهما يدوياً أو إرفاقهما بالمشروع على GitHub.</p>
+<table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>ماذا يحتوي؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data/secret.key</code></td>
+<td>مفتاح AES بطول ٢٥٦ بت يولّده التطبيق عند التهيئة. يحميه Windows بواسطة <code>DPAPI</code> لحساب المستخدم الحالي. على الأنظمة الأخرى يُكتب المفتاح مباشرة بصلاحيات <code>0600</code> للمالك.</td>
+</tr>
+<tr>
+<td><code>data/mirsad.db</code></td>
+<td>قاعدة SQLite تضم جدول <code>scans</code>. لكل فحص ثلاثة أعمدة هي رقم السجل <code>id</code>، والقيمة <code>nonce</code>، والبيانات المشفّرة مع وسم التحقّق <code>ciphertext</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>الحفظ والاسترجاع</h3>
+<ol>
+<li>تضيف <code>Vault.save</code> توقيت الفحص إلى التقرير وتحوّله إلى بيانات <code>JSON</code> بترميز <code>UTF-8</code>. يحتوي التقرير على النص المستخرج والنتيجة وأسماء المرفقات. يبقى ملف البريد الأصلي ومحتوى المرفقات خارج السجل.</li>
+<li>تولّد الدالة قيمة عشوائية <code>nonce</code> بطول ١٢ بايت. يمنع الجدول حفظ قيمتين متطابقتين لهذا الحقل. يمكن عرضها مع السجل، أما المفتاح فيبقى لدى الخادم.</li>
+<li>يربط التشفير السجل برقمه عبر بيانات إضافية موثّقة <code>AAD</code>. مثلاً يحمل السجل رقم ٧ القيمة <code>mirsad-v1/7</code>. إذا نُقلت بياناته المشفّرة وقيمة <code>nonce</code> إلى صف برقم آخر فلن يتطابق وسم التحقّق عند القراءة.</li>
+<li>تستدعي <code>Vault.history</code> دالة <code>decrypt</code> لكل صف من الأحدث إلى الأقدم لتجهيز ملخّصات العرض. إذا فشل التحقّق تتجاوز الصف وتزيد عدّاد <code>damaged</code>. تسترجع <code>Vault.get</code> تقريراً واحداً عند طلب تفاصيله، وتحذف <code>Vault.delete</code> الصف المحدّد عند تأكيد الحذف.</li>
+</ol>
+<p>لهذا تظهر المواضيع وأسماء المرسلين مقروءة <strong>داخل التطبيق</strong> رغم غيابها كأعمدة نصية في قاعدة البيانات. يحمي التشفير محتوى السجل عند التخزين. يستطيع من يستخدم التطبيق المفتوح الاطّلاع على التقارير.</p>
+<p>إذا فُقد <code>secret.key</code> وكانت القاعدة موجودة وبها بيانات، يوقف التطبيق التهيئة. يلزم لاسترجاع السجلات المفتاح الأصلي مع قاعدته، وعلى Windows يُراعى استخدام حساب المستخدم والجهاز الأصليين. عند توزيع المشروع، يهيّئ كل جهاز مجلد بياناته الخاص.</p>
+<h2>ما الذي يوضّحه مختبر التشفير؟</h2>
+<p>اختر الفحص نفسه في التجارب الثلاث. تستخدم <code>experiment</code> نسخة من التقرير ومفتاح AES مؤقتاً وقيمة <code>nonce</code> جديدة لكل تجربة، ويظل السجل الأصلي متاحاً للمراجعة.</p>
+<table>
+<thead>
+<tr>
+<th>التجربة</th>
+<th>خلط فوضوي قبل التشفير</th>
+<th>تعديل بايت واحد بعد التشفير</th>
+<th>النتيجة المتوقعة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الحفظ المعتاد</td>
+<td>معطّل</td>
+<td>معطّل</td>
+<td>تُستعاد البيانات كما كانت.</td>
+</tr>
+<tr>
+<td>إضافة الخلط</td>
+<td>مفعّل</td>
+<td>معطّل</td>
+<td>تنجح الاستعادة بعد إزالة القناع وإعادة ترتيب البايتات.</td>
+</tr>
+<tr>
+<td>كشف التعديل</td>
+<td>مفعّل أو معطّل</td>
+<td>مفعّل</td>
+<td>يفشل التحقق من سلامة النسخة المعدّلة.</td>
+</tr>
+</tbody>
+</table>
+<p>عند تفعيل الخلط، تبدأ دالة <code>chaotic_mix</code> بقيمة عشوائية بين الصفر والواحد وتكرّر معادلة <strong>الخريطة اللوجستية</strong> <code>x = 3.99 × x × (1 − x)</code>. يستخدم المختبر الناتج لتبديل ترتيب البايتات ثم يطبّق قناعاً بعملية <code>XOR</code> قبل التشفير. يبقى الترتيب والقناع في الذاكرة لعكس الخطوتين. يُولّد مفتاح AES بشكل مستقل عن هذه العملية.</p>
+<p>عند الاستعادة، يتحقّق المختبر من سلامة البيانات ويفكّ تشفيرها ثم يطبّق القناع نفسه مرة ثانية لإلغائه ويعيد ترتيب البايتات. يمكن توضيح خطوة الترتيب بأربع بطاقات مرقّمة. إذا تحوّل ترتيبها من <code>1 2 3 4</code> إلى <code>3 1 4 2</code>، نستعيد الترتيب الأصلي بقراءة البطاقات في المواضع <code>2 4 1 3</code>. الخلط هنا تجربة بحثية، وتبقى حماية البيانات والتحقق من سلامتها من مسؤولية <code>AES-256-GCM</code>.</p>
+<p>قارن زمن التنفيذ لعدّة محاولات على الرسالة نفسها. اختلاف الزمن بين محاولتين أو اختلاف شكل البيانات المشفّرة لا يثبت أن الخلط يزيد الأمان.</p>
+<h2>كيف تتخاطب الواجهة والخادم؟</h2>
+<p>تستعمل الواجهة مسارات محلية تُسمّى واجهة برمجة التطبيقات <code>API</code>. تضيف الترويسة <code>X-Mirsad: 1</code> إلى طلباتها، ويردّ الخادم ببيانات <code>JSON</code>. لا توجد شاشة دخول أو حسابات مستخدمين، فالترويسة ثابتة ولا تُثبت هوية الشخص.</p>
+<table>
+<thead>
+<tr>
+<th>الطلب</th>
+<th>البيانات المرسلة</th>
+<th>ما الذي يعود إلى الشاشة؟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /api/scan</code></td>
+<td>بيانات نموذج <code>multipart/form-data</code> كما في الجدول التالي.</td>
+<td>تفاصيل الفحص الجديد ومعرّفه.</td>
+</tr>
+<tr>
+<td><code>GET /api/history</code></td>
+<td>لا يحتاج إلى جسم طلب.</td>
+<td>قائمة الملخّصات <code>items</code> وعدد السجلات التي تعذّر فتحها <code>damaged</code>.</td>
+</tr>
+<tr>
+<td><code>GET /api/history/&lt;id&gt;</code></td>
+<td>معرّف الفحص في المسار.</td>
+<td>تفاصيل فحص محفوظ.</td>
+</tr>
+<tr>
+<td><code>POST /api/lab</code></td>
+<td>كائن <code>JSON</code> يضم <code>id</code> و<code>chaos</code> و<code>tamper</code>.</td>
+<td>نتائج التجربة والتحقق من سلامة البيانات.</td>
+</tr>
+<tr>
+<td><code>DELETE /api/history/&lt;id&gt;</code></td>
+<td>معرّف الفحص في المسار.</td>
+<td>الحقل <code>ok</code> بقيمة <code>true</code> عند حذف السجل المحدّد.</td>
+</tr>
+</tbody>
+</table>
+<h3>إدخال رسالة للفحص</h3>
+<p>الحقل <code>bank</code> يحمل نطاق المصرف المرجعي عند رفع ملف أو إدخال نص. قيمته الافتراضية <code>bank.example</code>. اختر <strong>طريقة إدخال واحدة</strong> من الجدول.</p>
+<table>
+<thead>
+<tr>
+<th>الطريقة</th>
+<th>الحقول</th>
+<th>معناها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>مثال مرفق</td>
+<td><code>sample</code></td>
+<td>إحدى القيم <code>low</code> أو <code>review</code> أو <code>high</code> لاختيار ملف المثال. يحسب المحرّك النتيجة من محتوى الملف.</td>
+</tr>
+<tr>
+<td>رفع رسالة</td>
+<td><code>file</code></td>
+<td>ملف بصيغة <code>.eml</code> بحجم أقصاه ٢ ميبيبايت، أي ٢٬٠٩٧٬١٥٢ بايت.</td>
+</tr>
+<tr>
+<td>إدخال يدوي</td>
+<td><code>sender</code> و<code>subject</code> و<code>body</code></td>
+<td>المرسل والموضوع ونص الرسالة.</td>
+</tr>
+</tbody>
+</table>
+<p>اكتب نطاق المصرف وحده مثل <code>bank.example</code> دون بروتوكول أو مسار. يقبل النموذج حتى ٥٠٠ حرف للمرسل و٥٠٠ للموضوع و١٠٠ ألف للنص. يكفي إدخال موضوع أو نص لبدء الفحص اليدوي. إذا غاب عنوان المرسل يسجّل المحرّك ذلك ضمن أسباب الاشتباه.</p>
+<h3>قراءة نتيجة الفحص</h3>
+<table>
+<thead>
+<tr>
+<th>الحقول</th>
+<th>معناها</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code> و<code>created</code></td>
+<td>المعرّف ووقت إنشاء السجل.</td>
+</tr>
+<tr>
+<td><code>sender</code> و<code>subject</code> و<code>body</code></td>
+<td>المرسل والموضوع والنص الذي جرى تحليله.</td>
+</tr>
+<tr>
+<td><code>bank</code> و<code>links</code> و<code>attachments</code></td>
+<td>نطاق المصرف المرجعي ونطاقات وجهات الروابط وأسماء المرفقات.</td>
+</tr>
+<tr>
+<td><code>model</code> و<code>rules</code> و<code>score</code></td>
+<td>نتيجة نموذج النص ونتيجة القواعد والدرجة النهائية.</td>
+</tr>
+<tr>
+<td><code>level</code> و<code>reasons</code></td>
+<td>مستوى الخطر والأسباب الظاهرة للمستخدم.</td>
+</tr>
+<tr>
+<td><code>ciphertext</code> و<code>nonce</code></td>
+<td>أوّل ٣٢ بايت من البيانات المشفّرة وقيمة العملية الكاملة، بتمثيل سداسي عشري.</td>
+</tr>
+</tbody>
+</table>
+<p>تكتفي قائمة السجل بالحقول <code>id</code> و<code>created</code> و<code>subject</code> و<code>sender</code> و<code>score</code> و<code>level</code>. تتيح هذه الحقول اختيار فحص من القائمة قبل فتح نص الرسالة.</p>
+<h3>قراءة تجربة المختبر</h3>
+<p>إذا كان رقم الفحص المختار ٧، ترسل الواجهة الجسم التالي لتشغيل الخلط دون محاكاة التعديل.</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 7,
+  &quot;chaos&quot;: true,
+  &quot;tamper&quot;: false
+}
+</code></pre>
+<p>ترسل الواجهة مع معرّف الفحص قيمتين من النوع المنطقي. يشغّل <code>chaos</code> الخلط. في المثال أعلاه نتوقّع <code>verified = true</code> لأن النسخة بقيت سليمة. عند تغيير <code>tamper</code> إلى <code>true</code> يغيّر المختبر بتّاً واحداً في البايت الأول بعد التشفير، فتصبح النتيجة المتوقعة <code>verified = false</code>.</p>
+<p>يمثّل <code>size</code> حجم التقرير قبل التشفير بالبايت، ويقيس <code>elapsed_ms</code> بالميلي ثانية زمن التجربة من بداية معالجة البيانات حتى التحقق من الاستعادة. يعرض <code>shuffled</code> أوّل ٣٢ بايت بعد الخلط ويكون <code>null</code> عند تعطيله. يعرض <code>ciphertext</code> و<code>nonce</code> بيانات التجربة الجديدة.</p>
+<h3>التعامل مع الأخطاء</h3>
+<p>إذا تعذّر تنفيذ الطلب، يعيد الخادم رسالة في الحقل <code>error</code>. يختلف فشل قراءة سجل فعلي عن رصد التعديل المتعمّد في المختبر، فالأخير تجربة مكتملة نتيجتها <code>verified = false</code>.</p>
+<table>
+<thead>
+<tr>
+<th>رمز الاستجابة</th>
+<th>المعنى والإجراء</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>400</code></td>
+<td>راجع المدخلات، مثل صيغة نطاق المصرف أو بنية ملف الرسالة.</td>
+</tr>
+<tr>
+<td><code>403</code></td>
+<td>افتح الواجهة من عنوانها المحلي الذي يعرضه البرنامج. يتحقّق الخادم من العنوان ومصدر الطلب وترويسة التطبيق.</td>
+</tr>
+<tr>
+<td><code>404</code></td>
+<td>الفحص المطلوب غير موجود. حدّث قائمة السجل.</td>
+</tr>
+<tr>
+<td><code>409</code></td>
+<td>تعذّر التحقّق من سلامة السجل المطلوب، فلا تُعرض تفاصيله.</td>
+</tr>
+<tr>
+<td><code>413</code></td>
+<td>تجاوز الطلب الحد المسموح. راجع حجم الملف.</td>
+</tr>
+<tr>
+<td><code>500</code></td>
+<td>تعذّر الوصول إلى القاعدة. راجع صلاحيات مجلد <code>data</code> ومساحة القرص.</td>
+</tr>
+</tbody>
+</table>
+<h2>من المسؤول عن كل خطوة؟</h2>
+<table>
+<thead>
+<tr>
+<th>الملف</th>
+<th>محتواه ومسؤوليته</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Run.bat">Run.bat</a></td>
+<td>ينشئ بيئة Python في <code>.venv</code> إذا لزم الأمر ويثبّت المكتبات أول مرة ثم يشغّل <code>app.py</code> على Windows.</td>
+</tr>
+<tr>
+<td><a href="requirements.txt">requirements.txt</a></td>
+<td>يحدّد إصداري Flask لخادم الويب وcryptography للتشفير.</td>
+</tr>
+<tr>
+<td><a href="app.py">app.py</a></td>
+<td>يشغّل خادم Flask المحلي، ويستقبل الطلبات، ويربط واجهة المستخدم بالكشف والتخزين.</td>
+</tr>
+<tr>
+<td><a href="detector.py">detector.py</a></td>
+<td>يستخرج خصائص البريد ويجمع نتائج القواعد وتحليل النص لإصدار التصنيف.</td>
+</tr>
+<tr>
+<td><a href="training.csv">training.csv</a></td>
+<td>ملف التدريب بعمودين، <code>label</code> للفئة و<code>text</code> للنص. يضم ٢٠ مثالاً منخفض الخطورة و٢٠ مرتفع الخطورة بالعربية والإنجليزية.</td>
+</tr>
+<tr>
+<td><a href="examples/">examples/</a></td>
+<td>رسائل العرض الثلاث الموضّحة أعلاه. يحتوي كل ملف على ترويسات البريد ثم سطر فارغ ثم نص الرسالة.</td>
+</tr>
+<tr>
+<td><a href="vault.py">vault.py</a></td>
+<td>يتولى مفتاح التشفير وعمليات حماية السجلات واستعادتها.</td>
+</tr>
+<tr>
+<td><a href="static/index.html">static/index.html</a></td>
+<td>يحدّد عناصر الشاشات وحقول الإدخال والأزرار.</td>
+</tr>
+<tr>
+<td><a href="static/app.js">static/app.js</a></td>
+<td>يستجيب لنقرات المستخدم ويرسل الطلبات للخادم ويعرض الردود.</td>
+</tr>
+<tr>
+<td><a href="static/app.css">static/app.css</a></td>
+<td>يضبط تنسيق الشاشات والألوان والخطوط.</td>
+</tr>
+<tr>
+<td><a href="static/tajawal.ttf">tajawal.ttf</a> و<a href="static/tajawal-bold.ttf">tajawal-bold.ttf</a> و<a href="static/OFL.txt">OFL.txt</a></td>
+<td>نسختا الخط العادي والعريض ورخصة استخدامهما. تُحمّل الخطوط من الجهاز.</td>
+</tr>
+<tr>
+<td><a href="build.bat">build.bat</a></td>
+<td>يجمع الشيفرة والواجهة والأمثلة وبيانات التدريب في <code>dist/Mirsad.exe</code> باستخدام PyInstaller.</td>
+</tr>
+<tr>
+<td><a href=".gitignore">.gitignore</a></td>
+<td>يستبعد من الإضافة المعتادة إلى Git البيئة ومخرجات البناء وبيانات المستخدم والمفاتيح وملفات البريد الشخصية، ويستثني أمثلة العرض الثلاثة.</td>
+</tr>
+<tr>
+<td><a href="#start">README.md</a> و<a href="docs/flow.md">flow.md</a></td>
+<td>دليل التثبيت والتشغيل، وهذا الشرح لتتبّع الفحص من الواجهة إلى التخزين.</td>
+</tr>
+<tr>
+<td><a href="docs/student-guide.html">student-guide.html</a> و<a href="docs/supervisor-guide.html">supervisor-guide.html</a></td>
+<td>نسختا المصدر لدليلي الطالب والمشرف، ومنهما أُعدّ ملفا PDF.</td>
+</tr>
+<tr>
+<td><a href="docs/print.css">print.css</a> و<a href="docs/images/">images/</a></td>
+<td>تنسيق طباعة الدليلين ولقطات شاشات التطبيق.</td>
+</tr>
+<tr>
+<td><a href="docs/student-guide.pdf">دليل الطالب</a> و<a href="docs/supervisor-guide.pdf">وثيقة المشرفة</a></td>
+<td>نسختان جاهزتان للعرض والطباعة مع الصور والمراجع.</td>
+</tr>
+<tr>
+<td><a href="Start-Here.html">Start-Here.html</a></td>
+<td>نسخة محلية من دليل التشغيل والشرح التفصيلي، تُفتح بالمتصفح مع الصور دون الحاجة إلى GitHub أو قارئ Markdown.</td>
+</tr>
+</tbody>
+</table>
+<h2>ما الذي يظهر بعد البناء والتشغيل؟</h2>
+<p>تضم حزمة Windows الجاهزة ملف <code>Mirsad.exe</code> في مجلدها الرئيسي. عند بنائه من المصدر يظهر في <code>dist</code>، وتوجد ملفات التجميع المؤقتة في <code>build</code> وملف إعدادات التجميع <code>Mirsad.spec</code>. تشغيل المصدر ينشئ بيئة المكتبات في <code>.venv</code> وعلامة اكتمال التثبيت <code>.venv/mirsad-ready</code>. وقد ينشئ Python نسخاً مترجمة في <code>__pycache__</code>. لا تحتاج هذه الملفات المولّدة إلى تعديل يدوي. يختلف مجلد <code>data</code> عنها لأنه يحفظ السجل والمفتاح اللازم لقراءته.</p>
+</section><a href="#start">العودة إلى البداية</a></main></body></html>

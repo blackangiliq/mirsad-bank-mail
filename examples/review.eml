@@ -1,0 +1,9 @@
+From: Example Bank <reports@other.example>
+To: Customer <reader@local.example>
+Subject: إشعار بمواعيد الفرع
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+تغيّرت أوقات عمل الفرع هذا الأسبوع.
+يمكنك مراجعة جدول الدوام في التطبيق الرسمي.

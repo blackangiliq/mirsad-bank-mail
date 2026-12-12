@@ -1,0 +1,9 @@
+From: Example Bank <alerts@bank.example>
+To: Customer <reader@local.example>
+Subject: كشف الحساب الشهري
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+كشف الحساب الشهري متاح في التطبيق الرسمي للمصرف.
+تذكير أمني، لا تشارك رمز التحقق OTP مع أي شخص.

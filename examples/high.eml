@@ -1,0 +1,8 @@
+From: Example Bank <notice@other.example>
+To: Customer <reader@local.example>
+Subject: مثال تدريبي على طلب رمز التحقق
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+أرسل رمز التحقق OTP بالرد على هذه الرسالة فوراً.

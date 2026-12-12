@@ -1,0 +1,41 @@
+label,text
+low,كشف الحساب الشهري متاح في التطبيق
+low,تم إيداع مبلغ في حسابك بنجاح
+low,وصل تحويل بنكي جديد إلى حسابك
+low,تنبيه أمني لا تشارك رمز التحقق مع أي شخص
+low,لا ترسل كلمة المرور لأحد
+low,الرمز سري ولن يطلبه موظف المصرف
+low,اكتملت عملية الدفع بنجاح
+low,يمكنك مراجعة الحركات في التطبيق الرسمي
+low,إشعار بتغيير أوقات عمل الفرع
+low,تم تحديث بيانات الاتصال بنجاح
+low,Your monthly statement is available in the banking app
+low,Your deposit was received successfully
+low,A bank transfer has been credited to your account
+low,Security reminder never share your OTP with anyone
+low,Do not send your password to anyone
+low,This verification code is private and confidential
+low,Payment completed successfully
+low,Review transactions in the official app
+low,Notice of changes to branch opening hours
+low,Your contact details were updated successfully
+high,طلب عاجل لتأكيد الهوية قبل إغلاق الحساب
+high,تهديد بتعليق البطاقة فوراً
+high,طلب إرسال رمز التحقق عبر البريد
+high,مشاركة كلمة المرور في الرد على الرسالة
+high,رابط عاجل لاستعادة الوصول للحساب
+high,انتهاء صلاحية الحساب خلال ساعة
+high,ضرورة تحديث معلومات البطاقة فوراً
+high,إيقاف الحساب بانتظار تأكيد البيانات
+high,جائزة مالية بانتظار تأكيد هويتك الآن
+high,طلب معلومات سرية لإلغاء الحظر
+high,Urgent identity verification to avoid account closure
+high,Threat of immediate card suspension
+high,Request for an OTP by email
+high,Password disclosure in an email reply
+high,Urgent link to restore account access
+high,Account expiration within one hour
+high,Immediate card information update required
+high,Account suspended pending confirmation
+high,Prize waiting for identity confirmation now
+high,Request for secret details to remove a restriction
