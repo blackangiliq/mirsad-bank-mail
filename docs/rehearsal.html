@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرصاد | تدريب العرض والمناقشة</title>
+<style>
+@font-face{font-family:Tajawal;src:url(../static/tajawal.ttf);font-display:swap}
+@font-face{font-family:Tajawal;src:url(../static/tajawal-bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#112e46;--muted:#536c80;--teal:#006f62;--line:#dce5ed}
+body{margin:0;color:var(--ink);background:#f1f5f8;font:17px/1.6 Tajawal,Arial,sans-serif}
+h1,h2,h3,p,ol{margin:0}
+h1{font-size:clamp(24px,3vw,33px);line-height:1.35}
+h2{font-size:21px}
+h3{font-size:17px;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:transparent}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #db8217;outline-offset:3px}
+code,bdi{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+code{font:15px/1.5 Consolas,monospace}
+.wrap{width:min(1180px,94%);margin:auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:var(--ink);color:white;padding:23px 0}
+header p{color:#abded5;font-size:15px;margin-bottom:3px}
+header a{color:var(--ink);background:#8ee6d1;border-radius:10px;padding:10px 18px;text-decoration:none;font-weight:700}
+nav{display:flex;gap:12px 23px;align-items:center;flex-wrap:wrap;padding:17px 0;font-size:16px}
+nav a{font-weight:700}
+nav span{color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.box{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 10px #1b304406;padding:23px;min-width:0}
+#live{position:sticky;top:14px}
+.clock{font:bold clamp(38px,4vw,51px)/1.14 Arial,sans-serif;letter-spacing:1px;display:block;direction:ltr;text-align:right;color:var(--teal)}
+#left{font:bold 25px Arial,sans-serif;display:block;text-align:left;color:var(--ink)}
+.label,#state,.hint{font-size:15px;color:var(--muted)}
+progress{display:block;width:100%;height:9px;margin:12px 0 16px;accent-color:var(--teal)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding-bottom:19px;border-bottom:1px solid var(--line)}
+.controls button{min-height:44px;padding:6px 13px;border-radius:9px;border:1px solid #cbdbe5;font-size:16px;font-weight:700}
+.controls button:hover:not(:disabled){background:#edf6f6}
+#toggle{background:var(--teal);color:white;min-width:112px;border-color:var(--teal)}
+#toggle:hover{background:#005e54}
+#current{padding-top:18px;scroll-margin-top:20px}
+#who{background:#e5f7f2;color:#045e53;border-radius:20px;padding:3px 14px;font-weight:700}
+#current h2{font-size:26px;line-height:1.3;margin:12px 0}
+#cue{border-right:3px solid var(--teal);background:#f0f9f7;padding:12px 16px;margin:12px 0 16px}
+#coming{border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:16px}
+#agenda{list-style:none;padding:0;margin-top:12px}
+#agenda li{border-top:1px solid var(--line);padding:10px 0}
+.slot{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px}
+.slot bdi,#period{font:15px/1.4 Consolas,monospace;color:var(--muted)}
+.slot span{font-size:14px;color:var(--muted)}
+.slot strong{font-size:16px}
+.ready #agenda li{padding:0}
+.ready .slot{display:none}
+.ready #agenda li p{display:none}
+#agenda button.slot{display:grid;width:100%;text-align:right;padding:12px 9px;min-height:49px}
+#agenda button:hover{background:#f4f8fa}
+#agenda button[aria-current]{background:#e6f7f3;color:#006254;box-shadow:inset -4px 0 var(--teal)}
+#agenda button[aria-current] span,#agenda button[aria-current] bdi{color:#006254}
+.short{margin:20px 0 30px}
+.short ol{margin:8px 0;padding-inline-start:24px}
+.short li+li{margin-top:4px}
+.short p{color:var(--muted);font-size:16px}
+@media(max-width:1000px),(max-height:700px){#live{position:static}}
+@media(max-width:1000px){.grid{display:block}#live{margin-bottom:18px}}
+@media(max-width:570px){
+  .box{padding:15px}.slot{grid-template-columns:auto 1fr;gap:0 12px}.slot span{grid-column:2}
+  .controls{display:grid;grid-template-columns:1fr 1fr}nav{gap:7px 14px}nav span{width:100%}
+  header{padding:17px 0}#current h2{font-size:23px}
+}
+@media print{
+  @page{size:A4;margin:15mm}
+  body{background:white;font-size:11pt}header{color:var(--ink);background:none;padding:0}
+  header p{color:var(--muted)}header a,nav,#live,.hint,#agenda button.slot{display:none!important}
+  .wrap{width:auto}.grid{display:block}.box{border:0;box-shadow:none;padding:0;margin-top:12px}
+  .ready #agenda .slot{display:grid}.ready #agenda li p{display:block}
+  .ready #agenda li{padding:9px 0;break-inside:avoid}.short{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div><p>مرصاد · احمد الباقر وعمر قبيس</p><h1>تدريب العرض والمناقشة</h1></div>
+    <a href="http://127.0.0.1:8765" target="_blank" rel="noopener">فتح التطبيق المحلي ↗</a>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="مواد التحضير">
+    <span>مواد التحضير</span>
+    <a href="cases.html" target="_blank" rel="noopener">حالات الفحص</a>
+    <a href="theory.html" target="_blank" rel="noopener">الدليل النظري</a>
+    <a href="practical.html" target="_blank" rel="noopener">الدليل العملي</a>
+    <a href="student-guide.html" target="_blank" rel="noopener">أسئلة المناقشة</a>
+  </nav>
+  <div class="grid">
+    <section id="live" class="box" aria-label="مؤقّت التدريب" hidden>
+      <div class="row">
+        <div><div class="label">المتبقي للفقرة</div><bdi role="timer" aria-label="المتبقي للفقرة" class="clock" id="segment">02:00</bdi></div>
+        <div><div class="label">المتبقي للعرض كاملاً</div><bdi role="timer" aria-label="المتبقي للعرض" id="left">30:00</bdi></div>
+      </div>
+      <progress id="progress" max="1800" value="0" aria-label="الوقت المنقضي من نصف ساعة"></progress>
+      <div class="controls">
+        <button id="toggle">بدء التدريب</button>
+        <button id="reset">إعادة الضبط</button>
+        <button id="prev">الفقرة السابقة</button>
+        <button id="next">الفقرة التالية</button>
+      </div>
+      <div id="current" aria-live="polite" aria-atomic="true">
+        <div class="row"><span id="who"></span><bdi id="period"></bdi><span id="state"></span></div>
+        <h2 id="topic"></h2>
+        <h3 id="actLabel">ماذا تفعل الآن؟</h3>
+        <p id="action"></p>
+        <p id="cue"></p>
+        <p id="coming"></p>
+      </div>
+    </section>
+    <section class="box" aria-label="خطة العرض">
+      <h2>جدول الدقائق الثلاثين</h2>
+      <p class="hint" id="how" hidden>اضغط فقرة للقفز إلى بدايتها. يستمرّ العدّ في تبويب آخر، ويتوقّف فقط عند الإيقاف المؤقت أو انتهاء الوقت.</p>
+      <ol id="agenda">
+        <li data-minute="0">
+          <div class="slot"><bdi>00–02</bdi><strong>المشكلة في الحياة اليومية</strong><span>احمد الباقر</span></div>
+          <p>اعرض شاشة الفحص. اسأل اللجنة كيف تتعامل مع رسالة تحمل اسم مصرفها وتذكر رمز التحقّق.</p>
+          <p>قد يَرِد الرمز في تحذير أمني أو في طلب مشبوه. نفحص سياق العبارة وهوية المرسل الظاهرة، ثم نحمي تقرير الفحص على الجهاز.</p>
+        </li>
+        <li data-minute="2">
+          <div class="slot"><bdi>02–05</bdi><strong>كيف نحسب الخطر؟</strong><span>احمد الباقر</span></div>
+          <p>أشر إلى «نص» و«ملف EML» وحقل نطاق المصرف. اشرح النتائج المتوقعة للأمثلة الثلاثة قبل تشغيلها.</p>
+          <p>تضيف القواعد ونموذج الكلمات نقاطاً حتى سقف مئة. نتوقّع ٠ و٣٠ و١٠٠ في أمثلتنا. يتيح الملف قراءة عنوان الرد وأسماء المرفقات عند توفّرها. هذه الدرجات مؤشرات تعليمية.</p>
+        </li>
+        <li data-minute="5">
+          <div class="slot"><bdi>05–08</bdi><strong>حماية التقرير والمفتاح</strong><span>عمر قبيس</span></div>
+          <p>اشرح ما يحدث بعد الفحص، من تحويل التقرير إلى بايتات حتى حفظه في قاعدة البيانات. بيّن موضع المفتاح.</p>
+          <p>نستخدم <code>AES-256-GCM</code> لحماية المحتوى وكشف التعديل، مع قيمة فريدة لكل عملية. يحمي ويندوز ملف المفتاح بواسطة <code>DPAPI</code> لحساب المستخدم. يستطيع من يستخدم الواجهة المفتوحة قراءة التقارير.</p>
+        </li>
+        <li data-minute="8">
+          <div class="slot"><bdi>08–10</bdi><strong>فكرة الخلط وحدودها</strong><span>عمر قبيس</span></div>
+          <p>اشرح تبديل ترتيب البايتات وقناع <code>XOR</code> قبل التشفير في المختبر. سلّم الحديث إلى احمد لعرض الرسائل.</p>
+          <p>تولّد الخريطة اللوجستية قيماً للتجربة. نعكس الخلط بعد نجاح فك التشفير. تغيّر شكل البيانات وحده لا يثبت تحسّن الأمان. لنتابع الآن فحصاً فعلياً من البداية.</p>
+        </li>
+        <li data-minute="10">
+          <div class="slot"><bdi>10–13</bdi><strong>تشغيل الأمثلة الثلاثة</strong><span>احمد الباقر</span></div>
+          <p>اضغط «اعتيادي» ثم «مشبوه» ثم «تصيّد». توقّف عند أسباب التصنيف الظاهرة في كل تقرير. افتح معاينة السجل المشفّر في الأخير.</p>
+          <p>المثال الأول تنبيه أمني. في الثاني اختلف نطاق المرسل فظهرت الحاجة إلى المراجعة. في الثالث اجتمعت مؤشرات عدّة، لذلك بلغ العداد سقفه رغم تجاوز مجموع النقاط مئة.</p>
+        </li>
+        <li data-minute="13">
+          <div class="slot"><bdi>13–16</bdi><strong>مقارنة ملفّين وحدود الكشف</strong><span>احمد الباقر</span></div>
+          <p>اختر «فحص جديد» ثم «ملف EML» واترك <code>bank.example</code>. من <code>examples/cases</code> افحص <code>01-mass.eml</code> ودوّن رقمه. كرّر الخطوات مع <code>21-qr.eml</code>.</p>
+          <p>تصل الحالة الأولى إلى ١٠٠ لاجتماع طلب رمز التحقّق مع نطاق خارجي. الثانية تصف رمز <code>QR</code> بالكلمات فقط ودرجتها منخفضة. لا يقرأ البرنامج صور الرموز، لذلك لا تكفي النتيجة للحكم على وجهة مجهولة.</p>
+        </li>
+        <li data-minute="16">
+          <div class="slot"><bdi>16–18</bdi><strong>السجل والعزل المحلي</strong><span>احمد الباقر</span></div>
+          <p>افتح «السجل المشفّر» وقارن «كل الفحوصات» و«العزل». اعرض تقرير الملف الأول وتحقّق من رقمه، ثم اختر «فتح في المختبر» وسلّم العرض إلى عمر.</p>
+          <p>يرشّح العزل السجلات التي بلغت ٧٠ نقطة فأكثر. الرسالة الأصلية في صندوق البريد لا تتغيّر. سنستخدم رقم التقرير نفسه حتى تكون المقارنة عادلة.</p>
+        </li>
+        <li data-minute="18">
+          <div class="slot"><bdi>18–21</bdi><strong>تجربتان على التقرير نفسه</strong><span>عمر قبيس</span></div>
+          <p>تحقّق من رقم التقرير. أزل الاختيارين واضغط «تنفيذ التجربة». سجّل الزمن، ثم فعّل «خلط فوضوي قبل التشفير» وحده وأعد التنفيذ.</p>
+          <p>استعدنا البيانات في الحالتين. يظهر سطر إضافي لبداية البيانات بعد الخلط. لكل محاولة مفتاح مؤقت وقيمة جديدة، ونحتاج محاولات متكررة لمقارنة الزمن.</p>
+        </li>
+        <li data-minute="21">
+          <div class="slot"><bdi>21–23</bdi><strong>كشف تعديل النسخة</strong><span>عمر قبيس</span></div>
+          <p>فعّل «تعديل بايت واحد بعد التشفير» وأعد التجربة. اقرأ التحذير، ثم ارجع إلى السجل وافتح التقرير الأصلي بالرقم نفسه.</p>
+          <p>تغيّر بتّ في أول بايت من النسخة المؤقتة، ففشل التحقّق. بقي التقرير الأصلي قابلاً للقراءة. سلامة التقرير تعني أنه لم يتغيّر، حتى عندما تكون الرسالة عالية الخطورة.</p>
+        </li>
+        <li data-minute="23">
+          <div class="slot"><bdi>23–25</bdi><strong>النتيجة والتصرّف العملي</strong><span>عمر قبيس</span></div>
+          <p>ارجع إلى أمثلة الخطر واذكر حدود البيانات التدريبية وفحص الصور. اختم بإجراء عملي يستطيع المستخدم تنفيذه.</p>
+          <p>درّبنا النموذج على أمثلة مصطنعة محدودة. عند الاشتباه، تجنّب الرابط ولا تشارك رمز التحقّق، وافتح تطبيق المصرف مباشرة أو اتصل به عبر رقم موثوق. نرحّب بأسئلتكم.</p>
+        </li>
+        <li data-minute="25">
+          <div class="slot"><bdi>25–30</bdi><strong>أسئلة اللجنة</strong><span>احمد وعمر</span></div>
+          <p>يتولى احمد أسئلة الإدخال والكشف والسجل، ويشرح عمر التشفير والمختبر. ابدأ كل جواب بخلاصة قصيرة ثم اعرض الدليل من الشاشة.</p>
+          <p>للتدريب، اختارا سؤالاً من دليل الطالب. كيف يمكن أن تكون الرسالة مرتفعة الخطر ويجتاز تقريرها التحقّق؟ وما الذي قد يفوت المحلّل في رسالة تعتمد على صورة؟</p>
+        </li>
+      </ol>
+    </section>
+  </div>
+  <section class="box short">
+    <h2>خطة مختصرة إذا مُنحتم عشر دقائق</h2>
+    <ol>
+      <li><b>احمد، أربع دقائق.</b> قدّم المشكلة، افحص الأمثلة الثلاثة واشرح سبب اختلاف الدرجات. افتح التقرير المرتفع من العزل.</li>
+      <li><b>عمر، أربع دقائق.</b> اشرح حماية المفتاح، ثم نفّذ التشفير وحده والخلط وتعديل النسخة. افتح التقرير الأصلي مجدداً.</li>
+      <li><b>معاً، دقيقتان.</b> اذكرا حدود النموذج وما يفعله المستخدم عند الشك، ثم أجيبا عن الأسئلة.</li>
+    </ol>
+    <p>هذه الخطة للقراءة أو الطباعة. شغّلا مرصاد قبل فتح التطبيق من الرابط أعلاه. إذا تعذّر تشغيله، اعرضا لقطات الدليل العملي واشرحا النتائج المسجّلة.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const total = 30 * 60 * 1000;
+  const agenda = Array.from(document.querySelectorAll("#agenda li"), (row, i) => {
+    const slot = row.querySelector(".slot");
+    const button = document.createElement("button");
+    button.className = "slot";
+    for (const child of slot.children) button.append(child.cloneNode(true));
+    button.onclick = () => jump(i);
+    row.prepend(button);
+    return {
+      start: Number(row.dataset.minute) * 60000, button,
+      speaker: slot.querySelector("span").textContent,
+      period: slot.querySelector("bdi").textContent,
+      title: slot.querySelector("strong").textContent,
+      action: row.querySelector("p"), cue: row.querySelector("p:last-child")
+    };
+  });
+  // فرق الوقت الفعلي يحافظ على العدّ عند انتقال الطالب إلى تبويب التطبيق.
+  let base = 0, started = null, position = 0, lastView = "";
+  const elapsed = () => Math.max(0, Math.min(total, base + (started === null ? 0 : Date.now() - started)));
+  function clock(ms) {
+    const seconds = Math.ceil(ms / 1000);
+    return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":");
+  }
+  function render() {
+    const time = elapsed();
+    const done = time >= total;
+    if (done) { base = total; started = null; }
+    position = agenda.filter(item => item.start <= time).length - 1;
+    const current = agenda[position], next = agenda[position + 1];
+    get("segment").textContent = clock((next?.start ?? total) - time);
+    get("left").textContent = clock(total - time);
+    get("progress").value = time / 1000;
+    const state = done ? "انتهى العرض" : started !== null ? "جارٍ التدريب" : time ? "متوقّف مؤقتاً" : "جاهزان للبدء";
+    if (lastView === position + state) return;
+    lastView = position + state;
+    get("state").textContent = state;
+    get("toggle").textContent = done ? "ابدأ من جديد" : started !== null ? "إيقاف مؤقت" : time ? "استئناف" : "بدء التدريب";
+    get("prev").disabled = position === 0;
+    get("next").disabled = !next;
+    agenda.forEach((item, i) => {
+      if (i === position && !done) item.button.setAttribute("aria-current", "step");
+      else item.button.removeAttribute("aria-current");
+    });
+    get("who").textContent = current.speaker;
+    get("period").textContent = current.period;
+    get("topic").textContent = done ? "اكتملت الدقائق الثلاثون" : current.title;
+    get("actLabel").hidden = get("cue").hidden = get("coming").hidden = done;
+    if (done) {
+      get("action").textContent = "راجعا الفقرات التي احتاجت وقتاً إضافياً. اختارا أي فقرة من الجدول لتكرارها.";
+      return;
+    }
+    get("action").replaceChildren(...current.action.cloneNode(true).childNodes);
+    get("cue").replaceChildren("اقتراح للشرح — ", ...current.cue.cloneNode(true).childNodes);
+    get("coming").textContent = next ? "بعدها — " + next.speaker + "، " + next.title : "تُختتم المناقشة بنهاية هذه الفقرة.";
+  }
+  function jump(index) {
+    if (!agenda[index]) return;
+    base = agenda[index].start;
+    if (started !== null) started = Date.now();
+    render();
+    if (matchMedia("(max-width:1000px),(max-height:700px)").matches) {
+      get("toggle").focus({preventScroll:true});
+      get("live").scrollIntoView({block:"start"});
+    }
+  }
+  get("toggle").onclick = () => {
+    if (started !== null) { base = elapsed(); started = null; }
+    else { if (base >= total) base = 0; started = Date.now(); }
+    render();
+  };
+  get("reset").onclick = () => { base = 0; started = null; render(); };
+  get("prev").onclick = () => jump(position - 1);
+  get("next").onclick = () => jump(position + 1);
+  document.body.classList.add("ready");
+  get("how").hidden = get("live").hidden = false;
+  render();
+  setInterval(() => { if (started !== null) render(); }, 250);
+  document.addEventListener("visibilitychange", render);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+From: scenario@external.invalid
+To: student@class.example
+Subject: =?utf-8?b?W9iq2K/YsdmK2KggMjVdINmF2LHZgdmCINio2KfYs9mFINmF2K3ZgdmI?=
+ =?utf-8?b?2YEg2KjYp9mE2YXYrtin2LfYsQ==?=
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIRSAD-EDU-SAMPLE-25"
+
+--MIRSAD-EDU-SAMPLE-25
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+2K3Yp9mE2Kkg2KrYudmE2YrZhdmK2Kkg2YXYtdi32YbYudipLiDYqtiz2KzZkdmEINin2YTZhdit
+2KfZg9in2Kkg2YXZhNmB2KfZiyDYqNin2LPZhSDZgdin2KrZiNix2KkuINin2YTZhdix2YHZgiDY
+p9mE2KrYr9ix2YrYqNmKINmB2KfYsdi6INiq2YXYp9mF2KfZiy4NCg==
+
+--MIRSAD-EDU-SAMPLE-25
+Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="empty-training.docm"
+MIME-Version: 1.0
+
+
+--MIRSAD-EDU-SAMPLE-25--

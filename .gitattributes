@@ -1,0 +1,2 @@
+# Keep each synthetic MIME message byte-for-byte, with SMTP line endings.
+examples/cases/*.eml -text -diff

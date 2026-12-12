@@ -1,0 +1,35 @@
+/* تخطيط الملحقين النظري والعملي فوق إعدادات طباعة مرصاد */
+.reference table {line-height:1.43}
+.reference td,.reference th {padding:1.6mm 2mm}
+.reference header span{color:var(--teal);font-weight:bold}
+.page h1 {text-wrap:balance}
+.cover .over {color:var(--teal);font-size:14pt;font-weight:bold;margin-top:9mm}
+.cover h1 {font-size:29pt;margin:1.5mm 0 4mm;line-height:1.3}
+.cover .intro {font-size:14.2pt;line-height:1.6;padding:5mm 0;margin:5mm 0;border-block:2px solid var(--ink)}
+.cover table a{text-decoration:none;font-weight:bold}
+.note{color:var(--slate);font-size:10.7pt}
+.cases .example{padding:3.2mm 0;border-bottom:1px solid var(--line)}
+.example h2{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;margin:0 0 1.4mm;font-size:14.2pt}
+.example h2 span{font-weight:400;font-size:10.8pt;color:var(--slate);direction:ltr;font-family:Arial,sans-serif}
+.example p{font-size:11.4pt;line-height:1.48}
+.example p+p{margin-top:1mm}
+.example .line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1mm 4mm;font-size:11.4pt;color:#244d68;font-weight:bold;background:#edf5f6;margin-bottom:1.6mm;padding:1.2mm 2mm}
+.example .high{color:#922d18}
+.example .review{color:#815003}
+.example .low{color:#00685f}
+.example .math{font:10pt Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.example code{font-size:10pt}
+.aside b,.speech b {color:var(--teal)}
+.speech{margin:2.5mm 0;padding:2.3mm 4mm;background:#f1f6f8;border-inline-start:3px solid #407797}
+.talk h2 bdi{color:var(--ink);font-family:Arial,sans-serif;font-size:13pt;margin-inline:1mm}
+.reference .flowshot{max-height:198mm}
+@media print{
+ .page.compact{font-size:11.45pt;line-height:1.45}
+ .compact h2{margin-top:3mm}
+ .compact table{font-size:11pt;line-height:1.38}
+ .compact .example{padding:2.1mm 0}
+ .compact .example p{font-size:11pt;line-height:1.4}
+ .compact .example .line{margin-bottom:1mm}
+ .compact figure img{max-height:85mm;object-fit:contain}
+}
+@media screen and (max-width:800px){.cover h1{font-size:23pt}.example h2{flex-wrap:wrap}.reference td,.reference th{padding:5px 4px}.cover .intro{font-size:12.5pt}table code{font-size:9pt}}

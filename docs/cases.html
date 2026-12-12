@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no,email=no,address=no">
+<title>مرصاد | مكتبة حالات البريد المصرفي</title>
+<style>
+@font-face{font-family:Tajawal;src:url(../static/tajawal.ttf);font-display:swap}
+@font-face{font-family:Tajawal;src:url(../static/tajawal-bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#112e46;--teal:#006e62;--muted:#546d80;--line:#d7e3e9;--soft:#e6f6f2}
+*{box-sizing:border-box}
+[hidden],details:not([open]) .opened,details[open] .closed{display:none!important}
+body{margin:0;background:#f2f6f8;color:var(--ink);font:17px/1.58 Tajawal,Arial,sans-serif}
+h1,h2,h3,p,blockquote,ol,ul,dl,dd{margin:0}
+h1{font-size:clamp(24px,3vw,33px)}
+h2{font-size:23px;line-height:1.35}
+h3{font-size:17px}
+button,select,input{font:inherit;color:inherit;border:1px solid #c6d7df;min-height:44px;background:white;border-radius:9px;padding:8px 12px}
+button,summary,select{cursor:pointer}
+button{font-size:15px;font-weight:bold}
+button:hover,summary:hover{background:#e2f2f0}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--teal);text-underline-offset:4px;font-weight:bold}
+code,bdi{unicode-bidi:isolate;overflow-wrap:anywhere}
+code,.file bdi,dd bdi{font:15px/1.5 Consolas,monospace;direction:ltr}
+:focus-visible{outline:3px solid #e7921d;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{width:min(1160px,94%);margin:auto}
+.top,.row,.file,.result,dl div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row,.file,.result,dl div{justify-content:space-between}
+header{background:var(--ink);color:white;padding:24px 0}
+header p{font-size:15px;color:#badddf}
+header a{color:white;border:1px solid #7890a2;padding:8px 15px;border-radius:9px;text-decoration:none;font-size:16px}
+header a:last-child{background:#94e6d3;color:var(--ink);border-color:#94e6d3}
+main{padding:22px 0 45px}
+.guide,article,.none{background:white;border:1px solid var(--line);border-radius:15px;padding:20px 23px;box-shadow:0 3px 9px #162b3c04}
+.guide h2{font-size:20px}
+.guide ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 40px;padding:10px 24px 10px 0;font-size:16px}
+li::marker{font-weight:700;color:var(--teal)}
+.guide p{font-size:15px;color:var(--muted)}
+.guide p+p{margin-top:4px}
+.guide strong{color:var(--ink)}
+.filters{display:grid;grid-template-columns:1.3fr 1fr .75fr auto;align-items:end;gap:14px;margin:20px 0 13px}
+label{font-weight:700;font-size:16px;min-width:0}
+input,select{display:block;width:100%;min-width:0;font-weight:400;margin-top:5px}
+.tools{margin-bottom:13px}
+.tools button{color:var(--teal);min-height:40px;padding:6px 12px}
+#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+article{min-width:0;overflow-wrap:anywhere}
+article .top{color:var(--muted);font-size:15px;margin-bottom:10px}
+.number{background:var(--soft);color:var(--teal);font:bold 15px/1 Arial,sans-serif;padding:8px 10px;border-radius:8px}
+.english{font:15px/1.6 Arial,sans-serif;color:var(--muted);text-align:right}
+.meaning{margin:9px 0 13px}
+blockquote{background:#f2f6f9;border-inline-start:3px solid #87aebb;padding:11px 14px;border-radius:7px;white-space:pre-wrap;unicode-bidi:plaintext}
+dl{margin:14px 0}
+dl div{align-items:baseline;gap:4px}
+dt{color:var(--muted);font-size:15px}
+.file{border-top:1px solid var(--line);padding-top:11px;font-size:16px}
+summary{font-weight:bold;color:var(--teal);padding:10px 13px;border-radius:9px;background:#f1f8f7;margin-top:14px}
+.answer{padding:16px 0 0}
+.answer h3 span{padding-inline-start:7px;color:var(--muted)}
+.result strong{background:var(--soft);color:var(--teal);padding:4px 11px;border-radius:8px}
+[data-level=high] .result strong{background:#ffedf0;color:#a6283a}
+[data-level=review] .result strong{background:#fff3d8;color:#874b00}
+.math,.context{font-size:15px;color:var(--muted);margin-top:6px}
+.answer ul{font-size:16px;padding-inline-start:21px;margin:7px 0 14px}
+.decision{background:var(--soft);border-radius:9px;padding:11px 14px;margin-top:14px}
+.decision h3{color:var(--teal)}
+@media(max-width:900px){
+  .filters{grid-template-columns:1fr 1fr}
+  .guide ol{grid-template-columns:1fr;gap:4px}
+  #catalog{grid-template-columns:1fr}
+}
+@media(max-width:530px){
+  .filters{grid-template-columns:1fr;gap:8px}
+  .guide,article{padding:15px}
+  header a{font-size:15px;padding-inline:10px}
+}
+@media print{
+  header,.filters,.tools button,.file a,summary{display:none}
+  body{background:white;font-size:11pt}
+  .wrap{width:100%}
+  #catalog{display:block}
+  article{break-inside:avoid;margin-bottom:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div><p>مرصاد · تدريب على قراءة البريد المصرفي</p><h1>مكتبة الحالات التدريبية</h1></div>
+    <nav class="top" aria-label="أدوات التدريب">
+      <a href="cases.csv" download="cases.csv">تنزيل جدول CSV</a>
+      <a href="http://127.0.0.1:8765" target="_blank" rel="noopener">فتح مرصاد المحلي ↗</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="guide" aria-labelledby="guide-title">
+    <h2 id="guide-title">كيف تتدرّب؟</h2>
+    <ol>
+      <li>اختر حالة، واقرأ وصفها وعنوان المرسل. توقّع درجة مرصاد وحدّد ما ستفعله قبل كشف الإجابة.</li>
+      <li>للمقارنة في البرنامج، شغّل مرصاد واختر «فحص جديد» ثم «ملف EML». اترك <code>bank.example</code>، واختر الملف من <code>examples/cases</code> واضغط «فحص الرسالة».</li>
+      <li>اضغط «كشف الإجابة» وقارن الأسباب بالنتيجة. يمكنك التدريب هنا دون تشغيل مرصاد. يعرض جدول <bdi>CSV</bdi> جميع الإجابات.</li>
+    </ol>
+    <p><strong>ما الذي تعنيه الدرجة؟</strong> سجّلنا نتيجة كل ملف مسبقاً. أقل من ٣٠ منخفض، ومن ٣٠ إلى ٦٩ مراجعة، ومن ٧٠ إلى ١٠٠ مرتفع. الأثر المفترض تقدير بشري لعاقبة الموقف. قد يكون الأثر كبيراً رغم انخفاض الدرجة.</p>
+    <p><strong>حدود الأمثلة.</strong> جميع الملفات مصطنعة، وبعض الحالات سليمة للمقارنة. تصف الحالتان ٢١ و٢٤ رمزاً مرئياً ورابطاً مختصراً دون تضمين رمز أو رابط اختصار فعلي. المرفق الوحيد في الحالة ٢٥ فارغ تماماً، وحجمه صفر بايت. تُعرض العناوين كنصوص خاملة.</p>
+  </section>
+  <form id="filters" class="filters" hidden>
+    <label>البحث في الحالات<input type="search" id="search" placeholder="رقم الحالة أو الاسم أو وصف الحادثة" autocomplete="off"></label>
+    <label>المجموعة<select id="group"><option value="">كل المجموعات</option><option value="0">الجمهور وطريقة الاستهداف</option><option value="1">الهوية وعناوين البريد</option><option value="2">بريد الأعمال والتحويلات</option><option value="3">المال وبيانات المؤسسة</option><option value="4">الأسرار وصلاحيات الدخول</option><option value="5">الصور والروابط</option><option value="6">المرفقات والخدمات</option><option value="7">الانتقال من البريد إلى قناة أخرى</option><option value="8">وعود ورسوم وتهديدات</option><option value="9">أمثلة سليمة للمقارنة</option><option value="10">حساب العميل وتطبيق المصرف</option><option value="11">العقود والعروض المالية</option></select></label>
+    <label>تصنيف مرصاد<select id="level"><option value="">كل التصنيفات</option><option value="low">منخفض</option><option value="review">مراجعة</option><option value="high">مرتفع</option></select></label>
+    <button type="reset">مسح التصفية</button>
+  </form>
+  <div class="row tools">
+    <strong role="status" id="count">48 حالة تدريبية</strong>
+    <button type="button" id="toggle" hidden>كشف إجابات النتائج</button>
+  </div>
+  <p class="none" id="empty" hidden>لم نجد حالات مطابقة. احذف بعض كلمات البحث أو اضغط «مسح التصفية».</p>
+  <section id="catalog" aria-label="الحالات">
+<article data-group="0" data-level="high" data-number="1" aria-labelledby="case-1">
+  <div class="top"><span class="number"><bdi>01</bdi></span><span>الجمهور وطريقة الاستهداف</span></div>
+  <h2 id="case-1">تصيّد جماعي</h2>
+  <div class="english" lang="en" dir="ltr">Bulk phishing</div>
+  <p class="meaning">رسالة تستهدف عدداً كبيراً من المتلقّين بحجّة عامة.</p>
+  <blockquote>«سجّل المراجع طلب إرسال رمز التحقق عبر البريد موجهاً إلى جمهور واسع.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>01-mass.eml</bdi><a download="01-mass.eml" href="../examples/cases/01-mass.eml" aria-label="تنزيل ملف الحالة 1">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 1</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مرتفع · <bdi>100 / 100</bdi></strong></div>
+      <p class="math">القواعد 100 + نموذج النص 14، بسقف ١٠٠ نقطة.</p>
+      <ul><li>طلب إرسال بيانات حساسة أو إدخالها (+70)</li><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+14)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يُستعمل الرمز لإجازة عملية لم يقصدها العميل.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>امتنع عن مشاركة الرمز وافحص العمليات من تطبيقك الرسمي.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="0" data-level="review" data-number="2" aria-labelledby="case-2">
+  <div class="top"><span class="number"><bdi>02</bdi></span><span>الجمهور وطريقة الاستهداف</span></div>
+  <h2 id="case-2">استهداف موظف بعينه</h2>
+  <div class="english" lang="en" dir="ltr">Spear phishing</div>
+  <p class="meaning">رسالة تبدو مرتبطة بعمل شخص محدّد وتفاصيل تخصّه.</p>
+  <blockquote>«أشار البلاغ إلى اسم موظف افتراضي وملف قرض يعمل عليه. الغرض الحصول على نسخة هوية.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>02-spear.eml</bdi><a download="02-spear.eml" href="../examples/cases/02-spear.eml" aria-label="تنزيل ملف الحالة 2">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 2</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد تُكشف وثائق خاصة رغم دقة تفاصيل المعاملة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>طابق الطلب مع نظام القروض وتواصل مع مسؤول الملف.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="0" data-level="review" data-number="3" aria-labelledby="case-3">
+  <div class="top"><span class="number"><bdi>03</bdi></span><span>الجمهور وطريقة الاستهداف</span></div>
+  <h2 id="case-3">استهداف مسؤول رفيع</h2>
+  <div class="english" lang="en" dir="ltr">Whaling</div>
+  <p class="meaning">استهداف صاحب صلاحية عالية قد يستطيع اعتماد قرارات مالية.</p>
+  <blockquote>«رُصد طلب عاجل موجه إلى المدير المالي لاعتماد دفعة استثنائية.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>03-whaling.eml</bdi><a download="03-whaling.eml" href="../examples/cases/03-whaling.eml" aria-label="تنزيل ملف الحالة 3">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 3</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>56 / 100</bdi></strong></div>
+      <p class="math">القواعد 45 + نموذج النص 11، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>لغة استعجال أو تهديد بتعليق الحساب (+15)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+11)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قرار مسؤول بصلاحية كبيرة قد يحرّك أموالاً.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>أوقف الموافقة واطلب مراجعة مفوّض ثانٍ بوسيلة مستقلة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="0" data-level="review" data-number="4" aria-labelledby="case-4">
+  <div class="top"><span class="number"><bdi>04</bdi></span><span>الجمهور وطريقة الاستهداف</span></div>
+  <h2 id="case-4">استنساخ إشعار</h2>
+  <div class="english" lang="en" dir="ltr">Clone phishing</div>
+  <p class="meaning">نسخة شبيهة بإشعار معروف تختلف عنه في تفصيل مؤثّر.</p>
+  <blockquote>«تصف الحالة نسخة من إشعار مألوف تغيّرت وجهته. عنوان تمثيلي https://copy.invalid»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div><div><dt>نطاقات الروابط</dt><dd><bdi>copy.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>04-clone.eml</bdi><a download="04-clone.eml" href="../examples/cases/04-clone.eml" aria-label="تنزيل ملف الحالة 4">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 4</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>55 / 100</bdi></strong></div>
+      <p class="math">القواعد 55 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>توجد وجهة رابط خارج نطاق المصرف (+25)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>التشابه مع إشعار قديم قد يوحي بالثقة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>افتح الرسالة الأصلية للمقارنة ثم راجع التطبيق الرسمي.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="1" data-level="review" data-number="5" aria-labelledby="case-5">
+  <div class="top"><span class="number"><bdi>05</bdi></span><span>الهوية وعناوين البريد</span></div>
+  <h2 id="case-5">انتحال اسم العرض</h2>
+  <div class="english" lang="en" dir="ltr">Display name spoofing</div>
+  <p class="meaning">اسم مألوف يظهر فوق عنوان لا يتبع الجهة التي يوحي بها الاسم.</p>
+  <blockquote>«ظهر اسم المصرف الوهمي فوق عنوان خارجي في طلب مستندات.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>مصرف التدريب &lt;case@external.invalid&gt;</bdi></dd></div></dl>
+  <div class="file"><bdi>05-display.eml</bdi><a download="05-display.eml" href="../examples/cases/05-display.eml" aria-label="تنزيل ملف الحالة 5">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 5</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>31 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 1، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+1)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قراءة الاسم وحده قد تؤدي إلى تسليم وثائق لطرف آخر.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>افحص العنوان كاملاً وراجع مصدر الطلب.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="1" data-level="review" data-number="6" aria-labelledby="case-6">
+  <div class="top"><span class="number"><bdi>06</bdi></span><span>الهوية وعناوين البريد</span></div>
+  <h2 id="case-6">نطاق شبيه</h2>
+  <div class="english" lang="en" dir="ltr">Lookalike domain</div>
+  <p class="meaning">عنوان يبدو مألوفاً عند النظرة الأولى لكن تهجئته تختلف عن النطاق الرسمي.</p>
+  <blockquote>«وصف المراجع فرقاً في تهجئة النطاق في إشعار عن دخول جديد.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bankk.example</bdi></dd></div></dl>
+  <div class="file"><bdi>06-lookalike.eml</bdi><a download="06-lookalike.eml" href="../examples/cases/06-lookalike.eml" aria-label="تنزيل ملف الحالة 6">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 6</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد ينسب القارئ رسالة إلى مؤسسة أخرى.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>قارن النطاق حرفياً بمرجع مستقل.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="1" data-level="low" data-number="7" aria-labelledby="case-7">
+  <div class="top"><span class="number"><bdi>07</bdi></span><span>الهوية وعناوين البريد</span></div>
+  <h2 id="case-7">تحويل مسار الرد</h2>
+  <div class="english" lang="en" dir="ltr">Reply-To mismatch</div>
+  <p class="meaning">الرد على الرسالة سيذهب إلى عنوان مختلف عن عنوان المرسل الظاهر.</p>
+  <blockquote>«أشار البلاغ إلى توجيه الرد إلى جهة أخرى في مراسلة عن ملف عميل.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div><div><dt>عنوان الرد</dt><dd><bdi>review@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>07-reply.eml</bdi><a download="07-reply.eml" href="../examples/cases/07-reply.eml" aria-label="تنزيل ملف الحالة 7">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 7</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>20 / 100</bdi></strong></div>
+      <p class="math">القواعد 20 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق الرد مختلف عن نطاق المرسل (+20)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يذهب الرد ومحتواه إلى طرف غير مخوّل.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>لا ترد. أنشئ مراسلة جديدة من دليل معتمد.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="1" data-level="low" data-number="8" aria-labelledby="case-8">
+  <div class="top"><span class="number"><bdi>08</bdi></span><span>الهوية وعناوين البريد</span></div>
+  <h2 id="case-8">انتحال زميل داخلي</h2>
+  <div class="english" lang="en" dir="ltr">Lateral phishing</div>
+  <p class="meaning">طلب غير معتاد يصل من حساب يبدو تابعاً لزميل داخل المؤسسة.</p>
+  <blockquote>«تفترض الحالة إساءة استخدام حساب زميل لطلب سجلات عملاء.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>08-lateral.eml</bdi><a download="08-lateral.eml" href="../examples/cases/08-lateral.eml" aria-label="تنزيل ملف الحالة 8">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 8</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>0 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>لم تظهر مؤشرات من القواعد الحالية. هذا لا يضمن سلامة الرسالة.</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يُساء استعمال ثقة الفريق بحساب معروف.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>تواصل مع الزميل عبر قناة أخرى وأبلغ مسؤول الأمن.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="2" data-level="review" data-number="9" aria-labelledby="case-9">
+  <div class="top"><span class="number"><bdi>09</bdi></span><span>بريد الأعمال والتحويلات</span></div>
+  <h2 id="case-9">انتحال المدير</h2>
+  <div class="english" lang="en" dir="ltr">CEO fraud</div>
+  <p class="meaning">مراسلة تستند إلى سلطة مدير مزعوم لتبرير قرار مالي.</p>
+  <blockquote>«رصدت المحاسبة طلب تحويل عاجل من شخص يدّعي أنه المدير.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>09-ceo.eml</bdi><a download="09-ceo.eml" href="../examples/cases/09-ceo.eml" aria-label="تنزيل ملف الحالة 9">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 9</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>53 / 100</bdi></strong></div>
+      <p class="math">القواعد 45 + نموذج النص 8، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>لغة استعجال أو تهديد بتعليق الحساب (+15)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+8)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>الاستجابة قد تنقل أموال المؤسسة إلى طرف غير مستحق.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>طبّق سياسة اعتماد الحوالات وتحقّق من المدير مستقلاً.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="2" data-level="review" data-number="10" aria-labelledby="case-10">
+  <div class="top"><span class="number"><bdi>10</bdi></span><span>بريد الأعمال والتحويلات</span></div>
+  <h2 id="case-10">فاتورة مزعومة</h2>
+  <div class="english" lang="en" dir="ltr">Invoice fraud</div>
+  <p class="meaning">مطالبة مالية لا تؤيّدها سجلات الشراء أو الاستلام.</p>
+  <blockquote>«لم يجد المراجع أمر شراء للفاتورة المذكورة في البريد.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>10-invoice.eml</bdi><a download="10-invoice.eml" href="../examples/cases/10-invoice.eml" aria-label="تنزيل ملف الحالة 10">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 10</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>31 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 1، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+1)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تُسدد فاتورة غير مستحقة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>طابق الفاتورة مع العقد وأمر الشراء والاستلام.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="2" data-level="low" data-number="11" aria-labelledby="case-11">
+  <div class="top"><span class="number"><bdi>11</bdi></span><span>بريد الأعمال والتحويلات</span></div>
+  <h2 id="case-11">تبديل حساب مورد</h2>
+  <div class="english" lang="en" dir="ltr">Vendor BEC</div>
+  <p class="meaning">تعديل لوجهة الدفع يحتاج إلى تأكيد مستقل من المورد المعروف.</p>
+  <blockquote>«تفترض الحالة مطالبة بتعديل الحساب المستفيد لمورّد قائم.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>11-vendor.eml</bdi><a download="11-vendor.eml" href="../examples/cases/11-vendor.eml" aria-label="تنزيل ملف الحالة 11">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 11</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>5 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 5، بسقف ١٠٠ نقطة.</p>
+      <ul><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+5)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تُحوّل الدفعات التالية إلى جهة خاطئة.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>أوقف التغيير واتصل بجهة الاتصال المسجلة للمورّد.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="2" data-level="low" data-number="12" aria-labelledby="case-12">
+  <div class="top"><span class="number"><bdi>12</bdi></span><span>بريد الأعمال والتحويلات</span></div>
+  <h2 id="case-12">استغلال سلسلة مراسلات</h2>
+  <div class="english" lang="en" dir="ltr">Thread hijacking</div>
+  <p class="meaning">تغيّر مفاجئ في تعليمات معاملة ضمن محادثة يبدو سياقها مألوفاً.</p>
+  <blockquote>«تصف المحاكاة رداً ضمن حوار سابق غيّر تفاصيل التسوية فجأة.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div><div><dt>عنوان الرد</dt><dd><bdi>review@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>12-thread.eml</bdi><a download="12-thread.eml" href="../examples/cases/12-thread.eml" aria-label="تنزيل ملف الحالة 12">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 12</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>20 / 100</bdi></strong></div>
+      <p class="math">القواعد 20 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق الرد مختلف عن نطاق المرسل (+20)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>مظهر الاستمرارية قد يخفي تغييراً جوهرياً بالدفع.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>قارن آخر اتفاق موثّق وصادق على أي تغيير خارج السلسلة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="3" data-level="review" data-number="13" aria-labelledby="case-13">
+  <div class="top"><span class="number"><bdi>13</bdi></span><span>المال وبيانات المؤسسة</span></div>
+  <h2 id="case-13">تغيير حساب الراتب</h2>
+  <div class="english" lang="en" dir="ltr">Payroll diversion</div>
+  <p class="meaning">طلب لتوجيه الراتب إلى حساب جديد دون توثيق موافقة الموظف.</p>
+  <blockquote>«سجّل قسم الموارد طلباً غير موثّق لتعديل وجهة الراتب.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>13-payroll.eml</bdi><a download="13-payroll.eml" href="../examples/cases/13-payroll.eml" aria-label="تنزيل ملف الحالة 13">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 13</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يفقد الموظف دفعة راتبه.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>اعتمد طلباً من بوابة الموظف بعد التحقق المؤسسي.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="3" data-level="review" data-number="14" aria-labelledby="case-14">
+  <div class="top"><span class="number"><bdi>14</bdi></span><span>المال وبيانات المؤسسة</span></div>
+  <h2 id="case-14">بطاقات هدايا</h2>
+  <div class="english" lang="en" dir="ltr">Gift card scam</div>
+  <p class="meaning">تكليف مالي غير مألوف يتعلّق بشراء بطاقات مدفوعة القيمة.</p>
+  <blockquote>«ذكر البلاغ أن منتحلاً لصفة مسؤول طلب شراء بطاقات هدايا بمال العمل.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>14-gift.eml</bdi><a download="14-gift.eml" href="../examples/cases/14-gift.eml" aria-label="تنزيل ملف الحالة 14">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 14</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>39 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 9، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+9)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تُفقد قيمة البطاقات.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>ارفض الشراء غير المعتمد وأبلغ الإدارة المالية.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="3" data-level="low" data-number="15" aria-labelledby="case-15">
+  <div class="top"><span class="number"><bdi>15</bdi></span><span>المال وبيانات المؤسسة</span></div>
+  <h2 id="case-15">طلب كشوف سرية</h2>
+  <div class="english" lang="en" dir="ltr">Data theft</div>
+  <p class="meaning">طلب الحصول على معلومات تتجاوز صلاحيات طالبها.</p>
+  <blockquote>«تصف الحالة طلب تصدير قائمة مودعين إلى جهة لا تملك تفويضاً.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>15-records.eml</bdi><a download="15-records.eml" href="../examples/cases/15-records.eml" aria-label="تنزيل ملف الحالة 15">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 15</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>11 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 11، بسقف ١٠٠ نقطة.</p>
+      <ul><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+11)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>تسريب ملفات عدة عملاء يضر بخصوصيتهم.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع التفويض ومبدأ تقليل البيانات قبل أي تصدير.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="3" data-level="review" data-number="16" aria-labelledby="case-16">
+  <div class="top"><span class="number"><bdi>16</bdi></span><span>المال وبيانات المؤسسة</span></div>
+  <h2 id="case-16">تبرّع باسم جهة وهمية</h2>
+  <div class="english" lang="en" dir="ltr">Charity scam</div>
+  <p class="meaning">دعوة لجمع أموال لا يوجد ما يثبت صلتها بالجهة المعلنة.</p>
+  <blockquote>«يوثّق البلاغ جمع تبرعات لجهة ادّعت ارتباطها بحملة محلية.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>16-charity.eml</bdi><a download="16-charity.eml" href="../examples/cases/16-charity.eml" aria-label="تنزيل ملف الحالة 16">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 16</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد لا تصل المساهمة إلى المستفيد المقصود.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>تحقّق من الجهة المنظمة عبر مصدر رسمي مستقل.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="4" data-level="high" data-number="17" aria-labelledby="case-17">
+  <div class="top"><span class="number"><bdi>17</bdi></span><span>الأسرار وصلاحيات الدخول</span></div>
+  <h2 id="case-17">طلب كلمة المرور</h2>
+  <div class="english" lang="en" dir="ltr">Credential theft</div>
+  <p class="meaning">طلب الإفصاح عن سرّ يُستخدم للدخول إلى الحساب.</p>
+  <blockquote>«رُصد طلب إرسال كلمة المرور إلى جهة تدّعي تقديم مساعدة.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>17-password.eml</bdi><a download="17-password.eml" href="../examples/cases/17-password.eml" aria-label="تنزيل ملف الحالة 17">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 17</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مرتفع · <bdi>84 / 100</bdi></strong></div>
+      <p class="math">القواعد 70 + نموذج النص 14، بسقف ١٠٠ نقطة.</p>
+      <ul><li>طلب إرسال بيانات حساسة أو إدخالها (+70)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+14)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يُفقد التحكم بالحساب.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>لا تكشف كلمة المرور وراجع المصرف إن سبق الإفصاح.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="4" data-level="high" data-number="18" aria-labelledby="case-18">
+  <div class="top"><span class="number"><bdi>18</bdi></span><span>الأسرار وصلاحيات الدخول</span></div>
+  <h2 id="case-18">طلب معلومات البطاقة</h2>
+  <div class="english" lang="en" dir="ltr">Card data theft</div>
+  <p class="meaning">مطالبة بمعلومات بطاقة الدفع خارج مسار الخدمة المعتمد.</p>
+  <blockquote>«سجّل المراجع محاولة طلب إرسال بيانات البطاقة إلى جهة غير معروفة.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>18-card.eml</bdi><a download="18-card.eml" href="../examples/cases/18-card.eml" aria-label="تنزيل ملف الحالة 18">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 18</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مرتفع · <bdi>100 / 100</bdi></strong></div>
+      <p class="math">القواعد 100 + نموذج النص 15، بسقف ١٠٠ نقطة.</p>
+      <ul><li>طلب إرسال بيانات حساسة أو إدخالها (+70)</li><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+15)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يستعمل طرف آخر معلومات الدفع.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>أوقف التفاعل واتصل بمصدر البطاقة إذا شاركت بياناتها.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="4" data-level="review" data-number="19" aria-labelledby="case-19">
+  <div class="top"><span class="number"><bdi>19</bdi></span><span>الأسرار وصلاحيات الدخول</span></div>
+  <h2 id="case-19">استعادة دخول مزعومة</h2>
+  <div class="english" lang="en" dir="ltr">Fake password reset</div>
+  <p class="meaning">إشعار لاستعادة الوصول إلى حساب من دون طلب سابق من صاحبه.</p>
+  <blockquote>«تصف المحاكاة إشعاراً عن استعادة دخول لم يبدأها العميل. مرجع تمثيلي https://reset.invalid»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div><div><dt>نطاقات الروابط</dt><dd><bdi>reset.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>19-reset.eml</bdi><a download="19-reset.eml" href="../examples/cases/19-reset.eml" aria-label="تنزيل ملف الحالة 19">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 19</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>55 / 100</bdi></strong></div>
+      <p class="math">القواعد 55 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>توجد وجهة رابط خارج نطاق المصرف (+25)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يثق المستخدم بوجهة غير معتمدة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>افتح تطبيق المصرف بنفسك وتحقّق من سجل الدخول.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="4" data-level="low" data-number="20" aria-labelledby="case-20">
+  <div class="top"><span class="number"><bdi>20</bdi></span><span>الأسرار وصلاحيات الدخول</span></div>
+  <h2 id="case-20">منح تطبيق أذونات</h2>
+  <div class="english" lang="en" dir="ltr">OAuth consent phishing</div>
+  <p class="meaning">طلب صلاحيات يمكن أن يمنح تطبيقاً خارجياً وصولاً إلى معلومات المستخدم.</p>
+  <blockquote>«تفترض الحالة دعوة لمنح تطبيق غريب حق قراءة البريد.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>20-consent.eml</bdi><a download="20-consent.eml" href="../examples/cases/20-consent.eml" aria-label="تنزيل ملف الحالة 20">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 20</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>5 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 5، بسقف ١٠٠ نقطة.</p>
+      <ul><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+5)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يحصل التطبيق على صلاحية مستمرة دون معرفة كلمة المرور.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>لا توافق وراجع الأذونات مع مسؤول النظام.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="5" data-level="low" data-number="21" aria-labelledby="case-21">
+  <div class="top"><span class="number"><bdi>21</bdi></span><span>الصور والروابط</span></div>
+  <h2 id="case-21">رمز استجابة سريعة</h2>
+  <div class="english" lang="en" dir="ltr">Quishing</div>
+  <p class="meaning">وجهة قد يخفيها رمز مرئي لا يستطيع محلّل النص قراءته.</p>
+  <blockquote>«وصف المراجع صورة مربعات يُفترض أن تقود إلى صفحة مجهولة. لا توجد صورة أو وجهة حقيقية هنا.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>21-qr.eml</bdi><a download="21-qr.eml" href="../examples/cases/21-qr.eml" aria-label="تنزيل ملف الحالة 21">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 21</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>0 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>لم تظهر مؤشرات من القواعد الحالية. هذا لا يضمن سلامة الرسالة.</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد تنقل الصورة المستخدم إلى جهة تنتحل خدمة المصرف.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>اترك الرمز دون مسح وادخل من التطبيق المعروف.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="5" data-level="low" data-number="22" aria-labelledby="case-22">
+  <div class="top"><span class="number"><bdi>22</bdi></span><span>الصور والروابط</span></div>
+  <h2 id="case-22">نص داخل صورة</h2>
+  <div class="english" lang="en" dir="ltr">Image phishing</div>
+  <p class="meaning">محتوى يُفترض ظهوره داخل صورة وقد يغيب عن النص المستخرج.</p>
+  <blockquote>«يفترض التمرين أن مضمون المطالبة المالية موجود في صورة فقط. المثال وصف نصي.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>22-image.eml</bdi><a download="22-image.eml" href="../examples/cases/22-image.eml" aria-label="تنزيل ملف الحالة 22">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 22</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>0 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>لم تظهر مؤشرات من القواعد الحالية. هذا لا يضمن سلامة الرسالة.</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد تغيب المؤشرات عن قارئ النصوص.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>أحل المحتوى المرئي إلى مراجعة بشرية دون فتح المرفقات.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="5" data-level="high" data-number="23" aria-labelledby="case-23">
+  <div class="top"><span class="number"><bdi>23</bdi></span><span>الصور والروابط</span></div>
+  <h2 id="case-23">نص رابط يخالف وجهته</h2>
+  <div class="english" lang="en" dir="ltr">Link mismatch</div>
+  <p class="meaning">الاسم المقروء على الرابط يختلف عن النطاق الذي يشير إليه.</p>
+  <blockquote>«سجّل المراجع اختلافاً بين الاسم الظاهر ووجهة الرابط التمثيلي.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div><div><dt>نطاقات الروابط</dt><dd><bdi>bank.example، remote.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>23-mismatch.eml</bdi><a download="23-mismatch.eml" href="../examples/cases/23-mismatch.eml" aria-label="تنزيل ملف الحالة 23">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 23</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مرتفع · <bdi>91 / 100</bdi></strong></div>
+      <p class="math">القواعد 90 + نموذج النص 1، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>توجد وجهة رابط خارج نطاق المصرف (+25)</li><li>اسم النطاق المعروض يختلف عن وجهة الرابط (+35)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+1)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يظن القارئ أنه يتعامل مع موقع المصرف.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>قارن النطاقين الواردين في التقرير ولا تتبع الرابط.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="5" data-level="review" data-number="24" aria-labelledby="case-24">
+  <div class="top"><span class="number"><bdi>24</bdi></span><span>الصور والروابط</span></div>
+  <h2 id="case-24">رابط مختصر</h2>
+  <div class="english" lang="en" dir="ltr">Short URL</div>
+  <p class="meaning">عنوان موجز لا تكشف كتابته عن الوجهة النهائية.</p>
+  <blockquote>«وصف المراجع عنواناً مختصراً مجهول النهاية. لا يحتوي التمرين على رابط اختصار فعلي.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>24-short.eml</bdi><a download="24-short.eml" href="../examples/cases/24-short.eml" aria-label="تنزيل ملف الحالة 24">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 24</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>38 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 8، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+8)</li></ul>
+      <h3>الأثر المفترض <span>متوسط</span></h3>
+      <p>تبقى الجهة النهائية غير معروفة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>استخدم بوابة المصرف المحفوظة ولا تفتح الرابط للتجربة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="6" data-level="review" data-number="25" aria-labelledby="case-25">
+  <div class="top"><span class="number"><bdi>25</bdi></span><span>المرفقات والخدمات</span></div>
+  <h2 id="case-25">مرفق باسم محفوف بالمخاطر</h2>
+  <div class="english" lang="en" dir="ltr">Attachment phishing</div>
+  <p class="meaning">امتداد اسم المرفق قد يستدعي المراجعة حتى عند غياب محتوى قابل للفحص.</p>
+  <blockquote>«تسجّل المحاكاة ملفاً باسم فاتورة. المرفق التدريبي فارغ تماماً.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div><div><dt>اسم المرفق</dt><dd><bdi>empty-training.docm</bdi></dd></div></dl>
+  <div class="file"><bdi>25-attachment.eml</bdi><a download="25-attachment.eml" href="../examples/cases/25-attachment.eml" aria-label="تنزيل ملف الحالة 25">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 25</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>65 / 100</bdi></strong></div>
+      <p class="math">القواعد 65 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>امتداد مرفق يستدعي الحذر (+35)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يتسبب فتح مرفق حقيقي مجهول بإصابة الجهاز.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>دع مختص الأمن يراجع الأصل وفق سياسة المؤسسة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="6" data-level="review" data-number="26" aria-labelledby="case-26">
+  <div class="top"><span class="number"><bdi>26</bdi></span><span>المرفقات والخدمات</span></div>
+  <h2 id="case-26">ملف سحابي مزعوم</h2>
+  <div class="english" lang="en" dir="ltr">Cloud sharing</div>
+  <p class="meaning">دعوة غير متوقعة لقراءة مستند عبر خدمة مشاركة خارجية.</p>
+  <blockquote>«تصف الحالة مشاركة مستند عبر خدمة غير متوقعة. عنوان تمثيلي https://share.invalid»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div><div><dt>نطاقات الروابط</dt><dd><bdi>share.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>26-share.eml</bdi><a download="26-share.eml" href="../examples/cases/26-share.eml" aria-label="تنزيل ملف الحالة 26">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 26</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>61 / 100</bdi></strong></div>
+      <p class="math">القواعد 55 + نموذج النص 6، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>توجد وجهة رابط خارج نطاق المصرف (+25)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+6)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد تطلب صفحة مزعومة بيانات الدخول.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع المشاركات من بوابة العمل المعتمدة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="6" data-level="review" data-number="27" aria-labelledby="case-27">
+  <div class="top"><span class="number"><bdi>27</bdi></span><span>المرفقات والخدمات</span></div>
+  <h2 id="case-27">دعوة تقويم بالبريد</h2>
+  <div class="english" lang="en" dir="ltr">Calendar phishing</div>
+  <p class="meaning">موعد غير مألوف يحمل مطالبة تحتاج إلى تأكيد من الجهة المعنية.</p>
+  <blockquote>«ورد وصف دعوة غير متوقعة لاجتماع عن تسوية رسوم. لا يوجد ملف تقويم.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>27-calendar.eml</bdi><a download="27-calendar.eml" href="../examples/cases/27-calendar.eml" aria-label="تنزيل ملف الحالة 27">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 27</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>متوسط</span></h3>
+      <p>قد يكشف الرد نشاط الحساب أو يبدأ تواصلاً مضللاً.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع هوية المنظم قبل أي تفاعل مع الدعوة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="6" data-level="review" data-number="28" aria-labelledby="case-28">
+  <div class="top"><span class="number"><bdi>28</bdi></span><span>المرفقات والخدمات</span></div>
+  <h2 id="case-28">تحقّق بشري مزعوم</h2>
+  <div class="english" lang="en" dir="ltr">Fake CAPTCHA</div>
+  <p class="meaning">إجراء يبدو كأنه اختبار للتأكد من أن المستخدم إنسان ويحتاج إلى التحقق من مصدره.</p>
+  <blockquote>«تصف الحالة صفحة خارجية تتظاهر بفحص بشري بعد رسالة بريد. لا توجد صفحة مضمّنة.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>28-captcha.eml</bdi><a download="28-captcha.eml" href="../examples/cases/28-captcha.eml" aria-label="تنزيل ملف الحالة 28">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 28</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يخفي الطلب اللاحق غرضاً ضاراً.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>أغلق الصفحة واطلب مساعدة مختص عند حدوث تفاعل.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="7" data-level="review" data-number="29" aria-labelledby="case-29">
+  <div class="top"><span class="number"><bdi>29</bdi></span><span>الانتقال من البريد إلى قناة أخرى</span></div>
+  <h2 id="case-29">طلب معاودة اتصال</h2>
+  <div class="english" lang="en" dir="ltr">Callback phishing</div>
+  <p class="meaning">طلب ينقل التواصل من البريد إلى مكالمة مع جهة غير مؤكدة.</p>
+  <blockquote>«وصف البلاغ رسالة تزعم وجود اشتراك مدفوع وتحيل إلى اتصال هاتفي. لا يوجد رقم.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>29-callback.eml</bdi><a download="29-callback.eml" href="../examples/cases/29-callback.eml" aria-label="تنزيل ملف الحالة 29">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 29</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد ينتقل الخداع إلى مكالمة تطلب معلومات خاصة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>استعمل رقم المؤسسة الذي حصلت عليه مستقلاً.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="7" data-level="review" data-number="30" aria-labelledby="case-30">
+  <div class="top"><span class="number"><bdi>30</bdi></span><span>الانتقال من البريد إلى قناة أخرى</span></div>
+  <h2 id="case-30">دعم فني مزعوم</h2>
+  <div class="english" lang="en" dir="ltr">Tech support scam</div>
+  <p class="meaning">شخص يدّعي تقديم المساعدة ويطلب صلاحيات واسعة على الجهاز.</p>
+  <blockquote>«تفترض الحالة مطالبة بمنح طرف مجهول تحكماً في جهاز مصرفي.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>30-support.eml</bdi><a download="30-support.eml" href="../examples/cases/30-support.eml" aria-label="تنزيل ملف الحالة 30">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 30</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تنكشف بيانات الجهاز أو صلاحياته.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>ارفض الوصول واتصل بفريق الدعم المعتمد.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="7" data-level="review" data-number="31" aria-labelledby="case-31">
+  <div class="top"><span class="number"><bdi>31</bdi></span><span>الانتقال من البريد إلى قناة أخرى</span></div>
+  <h2 id="case-31">استدراج إلى رسالة هاتفية</h2>
+  <div class="english" lang="en" dir="ltr">Email to SMS</div>
+  <p class="meaning">محادثة تنتقل إلى الرسائل الهاتفية بعد بدايتها بالبريد الإلكتروني.</p>
+  <blockquote>«تصف الحالة انتقال محادثة بدأت بالبريد إلى الرسائل القصيرة لجمع تفاصيل عميل.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>31-sms.eml</bdi><a download="31-sms.eml" href="../examples/cases/31-sms.eml" aria-label="تنزيل ملف الحالة 31">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 31</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>متوسط</span></h3>
+      <p>قد تنكشف بيانات التواصل ويستمر الاستدراج.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>ابقَ ضمن القنوات الرسمية ولا تراسل جهة مجهولة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="7" data-level="low" data-number="32" aria-labelledby="case-32">
+  <div class="top"><span class="number"><bdi>32</bdi></span><span>الانتقال من البريد إلى قناة أخرى</span></div>
+  <h2 id="case-32">ضغط لقبول إشعار دخول</h2>
+  <div class="english" lang="en" dir="ltr">MFA approval scam</div>
+  <p class="meaning">إشعارات مصادقة لا تقابل محاولة دخول بدأها المستخدم.</p>
+  <blockquote>«يفترض البلاغ أن بريداً يبرّر إشعارات موافقة متكررة لم يبدأها صاحب الحساب.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>32-mfa.eml</bdi><a download="32-mfa.eml" href="../examples/cases/32-mfa.eml" aria-label="تنزيل ملف الحالة 32">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 32</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>1 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 1، بسقف ١٠٠ نقطة.</p>
+      <ul><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+1)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تجيز الموافقة دخول شخص آخر.</p>
+      <p class="context">الدرجة المنخفضة تصف المؤشرات التي رصدها المحلّل. قد يكون أثر الموقف كبيراً رغم قلّة تلك المؤشرات.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>ارفض الطلب الذي لم تبدأه وأبلغ المصرف.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="8" data-level="review" data-number="33" aria-labelledby="case-33">
+  <div class="top"><span class="number"><bdi>33</bdi></span><span>وعود ورسوم وتهديدات</span></div>
+  <h2 id="case-33">استرداد ضريبي مزعوم</h2>
+  <div class="english" lang="en" dir="ltr">Tax refund scam</div>
+  <p class="meaning">وعد بردّ مبلغ ضريبي مقابل معلومات شخصية.</p>
+  <blockquote>«رصد المراجع وعداً باسترجاع ضريبة مقابل تقديم نسخة هوية.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>33-refund.eml</bdi><a download="33-refund.eml" href="../examples/cases/33-refund.eml" aria-label="تنزيل ملف الحالة 33">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 33</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد تُستعمل وثيقة الهوية خارج غرضها.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع الجهة الضريبية من بوابتها المعروفة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="8" data-level="review" data-number="34" aria-labelledby="case-34">
+  <div class="top"><span class="number"><bdi>34</bdi></span><span>وعود ورسوم وتهديدات</span></div>
+  <h2 id="case-34">رسوم توصيل بطاقة</h2>
+  <div class="english" lang="en" dir="ltr">Delivery scam</div>
+  <p class="meaning">مطالبة بتسديد رسوم لخدمة توصيل غير متوقعة.</p>
+  <blockquote>«تصف الحالة مطالبة برسوم شحن على بطاقة لم يطلبها المستلم.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>34-delivery.eml</bdi><a download="34-delivery.eml" href="../examples/cases/34-delivery.eml" aria-label="تنزيل ملف الحالة 34">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 34</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>35 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 5، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+5)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تؤدي دفعة غير متوقعة إلى خسارة مالية.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع حالة الطلب في تطبيق المصرف.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="8" data-level="review" data-number="35" aria-labelledby="case-35">
+  <div class="top"><span class="number"><bdi>35</bdi></span><span>وعود ورسوم وتهديدات</span></div>
+  <h2 id="case-35">جائزة مقابل رسوم</h2>
+  <div class="english" lang="en" dir="ltr">Advance fee scam</div>
+  <p class="meaning">وعد بمكافأة تتوقّف على سداد دفعة مقدّمة.</p>
+  <blockquote>«تصف الحالة جائزة مالية مشروطة بدفع رسوم مسبقة.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>35-prize.eml</bdi><a download="35-prize.eml" href="../examples/cases/35-prize.eml" aria-label="تنزيل ملف الحالة 35">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 35</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>42 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 12، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+12)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يخسر المستلم الرسوم دون مقابل.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>لا تدفع وتحقّق من الإعلان عبر الجهة المعنية.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="8" data-level="review" data-number="36" aria-labelledby="case-36">
+  <div class="top"><span class="number"><bdi>36</bdi></span><span>وعود ورسوم وتهديدات</span></div>
+  <h2 id="case-36">ابتزاز عبر البريد</h2>
+  <div class="english" lang="en" dir="ltr">Extortion</div>
+  <p class="meaning">ضغط على المتلقّي من خلال التهديد بإلحاق ضرر به.</p>
+  <blockquote>«أبلغ متلقٍّ عن تهديد عاجل بنشر معلومات ما لم يدفع مالاً. لا يتضمّن التمرين تهديداً مباشراً.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>36-extortion.eml</bdi><a download="36-extortion.eml" href="../examples/cases/36-extortion.eml" aria-label="تنزيل ملف الحالة 36">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 36</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>59 / 100</bdi></strong></div>
+      <p class="math">القواعد 45 + نموذج النص 14، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>لغة استعجال أو تهديد بتعليق الحساب (+15)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+14)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تحدث خسارة مالية أو إساءة للخصوصية.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>احفظ الدليل واطلب المساعدة من الجهات المختصة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="9" data-level="low" data-number="37" aria-labelledby="case-37">
+  <div class="top"><span class="number"><bdi>37</bdi></span><span>أمثلة سليمة للمقارنة</span></div>
+  <h2 id="case-37">إشعار متوقّع</h2>
+  <div class="english" lang="en" dir="ltr">Expected notice</div>
+  <p class="meaning">إعلان يوافق حدثاً سبق أن عرفه المستلم من مصدر مستقل.</p>
+  <blockquote>«ورد إشعار بتغيير أوقات عمل الفرع ضمن إعلان معروف مسبقاً.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>37-notice.eml</bdi><a download="37-notice.eml" href="../examples/cases/37-notice.eml" aria-label="تنزيل ملف الحالة 37">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 37</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>0 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>لم تظهر مؤشرات من القواعد الحالية. هذا لا يضمن سلامة الرسالة.</li></ul>
+      <h3>الأثر المفترض <span>اعتيادي</span></h3>
+      <p>مرجع للمقارنة مع طلبات التصرف غير المتوقعة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>دقّق في المصدر واقرأ الإشعار من التطبيق.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="9" data-level="low" data-number="38" aria-labelledby="case-38">
+  <div class="top"><span class="number"><bdi>38</bdi></span><span>أمثلة سليمة للمقارنة</span></div>
+  <h2 id="case-38">تحذير من مشاركة السر</h2>
+  <div class="english" lang="en" dir="ltr">Safety notice</div>
+  <p class="meaning">رسالة تذكّر المستخدم بالحفاظ على سرّية بياناته.</p>
+  <blockquote>«لا ترسل كلمة المرور لأحد. هذا تذكير توعوي.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>38-warning.eml</bdi><a download="38-warning.eml" href="../examples/cases/38-warning.eml" aria-label="تنزيل ملف الحالة 38">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 38</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>منخفض · <bdi>0 / 100</bdi></strong></div>
+      <p class="math">القواعد 0 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>لم تظهر مؤشرات من القواعد الحالية. هذا لا يضمن سلامة الرسالة.</li></ul>
+      <h3>الأثر المفترض <span>اعتيادي</span></h3>
+      <p>يقيس الفرق بين النهي عن الإفصاح وطلبه.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>قارن العبارة بالحالة ١٧ ولا تشارك أي سر.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="9" data-level="review" data-number="39" aria-labelledby="case-39">
+  <div class="top"><span class="number"><bdi>39</bdi></span><span>أمثلة سليمة للمقارنة</span></div>
+  <h2 id="case-39">شريك مصرّح له افتراضياً</h2>
+  <div class="english" lang="en" dir="ltr">Legitimate partner</div>
+  <p class="meaning">مزوّد معتمد في سياق التمرين يستخدم نطاقاً خارجياً عن المصرف.</p>
+  <blockquote>«موعد صيانة معلن من مزوّد خدمات معتمد في سياق التمرين.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>39-partner.eml</bdi><a download="39-partner.eml" href="../examples/cases/39-partner.eml" aria-label="تنزيل ملف الحالة 39">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 39</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>اعتيادي</span></h3>
+      <p>اختلاف النطاق قد يولّد تنبيهاً رغم سلامة الحالة المفترضة.</p>
+      <p class="context">الموقف سليم وفق ملابسات التمرين. ناقش لماذا أطلقت القواعد تنبيهاً رغم ذلك.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع العقد قبل اعتماد هوية المزوّد.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="9" data-level="high" data-number="40" aria-labelledby="case-40">
+  <div class="top"><span class="number"><bdi>40</bdi></span><span>أمثلة سليمة للمقارنة</span></div>
+  <h2 id="case-40">اقتباس توعوي</h2>
+  <div class="english" lang="en" dir="ltr">Quoted example</div>
+  <p class="meaning">وصف تعليمي يتضمّن عبارة قد يقرأها المحلّل كطلب فعلي.</p>
+  <blockquote>«تشرح دورة الأمان كيف يرفض المتدرّب طلب إرسال رمز التحقق عبر البريد.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>case@bank.example</bdi></dd></div></dl>
+  <div class="file"><bdi>40-quote.eml</bdi><a download="40-quote.eml" href="../examples/cases/40-quote.eml" aria-label="تنزيل ملف الحالة 40">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 40</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مرتفع · <bdi>84 / 100</bdi></strong></div>
+      <p class="math">القواعد 70 + نموذج النص 14، بسقف ١٠٠ نقطة.</p>
+      <ul><li>طلب إرسال بيانات حساسة أو إدخالها (+70)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+14)</li></ul>
+      <h3>الأثر المفترض <span>اعتيادي</span></h3>
+      <p>قد يصنّف المحرّك الاقتباس على أنه طلب حقيقي.</p>
+      <p class="context">الموقف سليم وفق ملابسات التمرين. ناقش لماذا أطلقت القواعد تنبيهاً رغم ذلك.</p>
+      <div class="decision"><h3>التصرّف المقترح</h3><p>اقرأ السياق وميّز الإبلاغ عن الطلب من تنفيذه.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="10" data-level="review" data-number="41" aria-labelledby="case-41">
+  <div class="top"><span class="number"><bdi>41</bdi></span><span>حساب العميل وتطبيق المصرف</span></div>
+  <h2 id="case-41">تحديث هوية العميل</h2>
+  <div class="english" lang="en" dir="ltr">Fake KYC</div>
+  <p class="meaning">مطالبة بوثائق هوية بحجة استكمال بيانات العميل لدى المصرف.</p>
+  <blockquote>«تصف الحالة تحديثاً مزعوماً لبيانات عميل بغرض جمع وثائق ثبوتية.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>41-kyc.eml</bdi><a download="41-kyc.eml" href="../examples/cases/41-kyc.eml" aria-label="تنزيل ملف الحالة 41">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 41</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>تزداد مخاطر انتحال الهوية بتجمّع الوثائق.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>تحقّق من المتطلبات داخل التطبيق أو من الفرع.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="10" data-level="review" data-number="42" aria-labelledby="case-42">
+  <div class="top"><span class="number"><bdi>42</bdi></span><span>حساب العميل وتطبيق المصرف</span></div>
+  <h2 id="case-42">تهديد بتعليق حساب</h2>
+  <div class="english" lang="en" dir="ltr">Suspension scam</div>
+  <p class="meaning">ادعاء وشيك بتعطيل الخدمة يضغط على العميل لاتخاذ قرار سريع.</p>
+  <blockquote>«رصد المراجع ادعاءً بأن الحساب سيتم إيقافه خلال ساعة وطلب إدخال الرقم السري.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>42-block.eml</bdi><a download="42-block.eml" href="../examples/cases/42-block.eml" aria-label="تنزيل ملف الحالة 42">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 42</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>59 / 100</bdi></strong></div>
+      <p class="math">القواعد 45 + نموذج النص 14، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>لغة استعجال أو تهديد بتعليق الحساب (+15)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+14)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يدفع الضغط الزمني إلى كشف سر مالي.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>توقف وراجع حالة الحساب من المصرف مباشرة.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="10" data-level="review" data-number="43" aria-labelledby="case-43">
+  <div class="top"><span class="number"><bdi>43</bdi></span><span>حساب العميل وتطبيق المصرف</span></div>
+  <h2 id="case-43">حوالة غير متوقعة</h2>
+  <div class="english" lang="en" dir="ltr">Fake remittance</div>
+  <p class="meaning">إثبات دفع مزعوم يحتاج إلى مطابقة مع سجل الحساب.</p>
+  <blockquote>«تصف المحاكاة إيصال حوالة يدّعي صاحبه أنه أرسل مالاً بالخطأ ويطلب إعادته.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>43-transfer.eml</bdi><a download="43-transfer.eml" href="../examples/cases/43-transfer.eml" aria-label="تنزيل ملف الحالة 43">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 43</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يدفع العميل من رصيده رغم عدم ورود الحوالة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع كشف الحساب واستخدم إجراءات المصرف لتسوية الخطأ.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="10" data-level="review" data-number="44" aria-labelledby="case-44">
+  <div class="top"><span class="number"><bdi>44</bdi></span><span>حساب العميل وتطبيق المصرف</span></div>
+  <h2 id="case-44">تحديث تطبيق مزعوم</h2>
+  <div class="english" lang="en" dir="ltr">Fake app update</div>
+  <p class="meaning">إشعار يوجّه المستخدم نحو نسخة لم يتحقق من اعتمادها.</p>
+  <blockquote>«يوثّق البلاغ دعوة لتثبيت نسخة غير معتمدة من تطبيق مصرفي. لا يوجد ملف تثبيت هنا.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>44-app.eml</bdi><a download="44-app.eml" href="../examples/cases/44-app.eml" aria-label="تنزيل ملف الحالة 44">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 44</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد تُكشف بيانات العميل لتطبيق لا يثق به المصرف.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>تحقّق من قناة التحديث الرسمية والناشر.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="11" data-level="review" data-number="45" aria-labelledby="case-45">
+  <div class="top"><span class="number"><bdi>45</bdi></span><span>العقود والعروض المالية</span></div>
+  <h2 id="case-45">توقيع وثيقة إلكترونية</h2>
+  <div class="english" lang="en" dir="ltr">E-signature scam</div>
+  <p class="meaning">طلب توقيع لا تتضح علاقته بمعاملة بدأها المستلم.</p>
+  <blockquote>«سجّل المراجع دعوة لتوقيع عقد قرض لا يتذكر المستلم التقدم له.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>45-esign.eml</bdi><a download="45-esign.eml" href="../examples/cases/45-esign.eml" aria-label="تنزيل ملف الحالة 45">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 45</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يفصح القارئ عن معلومات خاصة أو يوافق على مستند مجهول.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع العقود عبر الجهة المعتمدة قبل التوقيع.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="11" data-level="review" data-number="46" aria-labelledby="case-46">
+  <div class="top"><span class="number"><bdi>46</bdi></span><span>العقود والعروض المالية</span></div>
+  <h2 id="case-46">وعد بعائد مضمون</h2>
+  <div class="english" lang="en" dir="ltr">Investment scam</div>
+  <p class="meaning">عرض مالي يربط عائداً مضموناً باسم مؤسسة دون إثبات.</p>
+  <blockquote>«وصف البلاغ عرض استثمار يدّعي ربحاً مضموناً وانتماءً مصرفياً دون دليل.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>46-investment.eml</bdi><a download="46-investment.eml" href="../examples/cases/46-investment.eml" aria-label="تنزيل ملف الحالة 46">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 46</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>30 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 0، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد تُفقد الأموال المودعة لدى جهة غير مرخّصة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>تحقّق من الترخيص لدى الجهة الناظمة ولا تحوّل المال.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="11" data-level="review" data-number="47" aria-labelledby="case-47">
+  <div class="top"><span class="number"><bdi>47</bdi></span><span>العقود والعروض المالية</span></div>
+  <h2 id="case-47">منحة باسم جهة عامة</h2>
+  <div class="english" lang="en" dir="ltr">Government impersonation</div>
+  <p class="meaning">ادعاء تمثيل جهة حكومية ضمن إجراءات الحصول على مساعدة.</p>
+  <blockquote>«تفترض الحالة استغلال اسم مؤسسة عامة في طلب وثائق من مستفيدي منحة وهمية.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>جهة عامة تدريبية &lt;case@external.invalid&gt;</bdi></dd></div></dl>
+  <div class="file"><bdi>47-benefit.eml</bdi><a download="47-benefit.eml" href="../examples/cases/47-benefit.eml" aria-label="تنزيل ملف الحالة 47">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 47</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>36 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 6، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+6)</li></ul>
+      <h3>الأثر المفترض <span>عالٍ</span></h3>
+      <p>قد يُفصح أشخاص عن بيانات ثبوتية اعتماداً على الشعار.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>راجع إعلان المؤسسة من مصدر مستقل.</p></div>
+    </div>
+  </details>
+</article>
+<article data-group="11" data-level="review" data-number="48" aria-labelledby="case-48">
+  <div class="top"><span class="number"><bdi>48</bdi></span><span>العقود والعروض المالية</span></div>
+  <h2 id="case-48">وظيفة مالية وهمية</h2>
+  <div class="english" lang="en" dir="ltr">Job scam</div>
+  <p class="meaning">عرض عمل يخلط بين معاملات الآخرين والحساب الشخصي للمتقدم.</p>
+  <blockquote>«ورد وصف فرصة عمل تتضمن استخدام الحساب الشخصي لاستلام أموال الغير.»</blockquote>
+  <dl><div><dt>المرسل</dt><dd><bdi>scenario@external.invalid</bdi></dd></div></dl>
+  <div class="file"><bdi>48-job.eml</bdi><a download="48-job.eml" href="../examples/cases/48-job.eml" aria-label="تنزيل ملف الحالة 48">تنزيل ملف EML ↓</a></div>
+  <details>
+    <summary><span class="closed">كشف الإجابة</span><span class="opened">إخفاء الإجابة</span><span class="sr"> للحالة 48</span></summary>
+    <div class="answer">
+      <div class="result"><h3>نتيجة مرصاد</h3><strong>مراجعة · <bdi>36 / 100</bdi></strong></div>
+      <p class="math">القواعد 30 + نموذج النص 6، بسقف ١٠٠ نقطة.</p>
+      <ul><li>نطاق المرسل مختلف عن نطاق المصرف (+30)</li><li>كلمات قريبة من أمثلة الاشتباه في بيانات التدريب (+6)</li></ul>
+      <h3>الأثر المفترض <span>حرج</span></h3>
+      <p>قد يُستغل الحساب لتمرير مبالغ مشبوهة.</p>
+
+      <div class="decision"><h3>التصرّف المقترح</h3><p>ارفض إتاحة حسابك وبلّغ المصرف عن أي حركة غير معروفة.</p></div>
+    </div>
+  </details>
+</article>
+  </section>
+</main>
+<script>
+(() => {
+  const get = id => document.getElementById(id);
+  const normalize = value => value.toLowerCase().replace(/[\u064b-\u065fـ]/g,"")
+    .replace(/[أإآ]/g,"ا").replace(/[٠-٩]/g,c=>String("٠١٢٣٤٥٦٧٨٩".indexOf(c)))
+    .replace(/[۰-۹]/g,c=>String("۰۱۲۳۴۵۶۷۸۹".indexOf(c)));
+  const cards = Array.from(document.querySelectorAll("article"), element => {
+    const words = Array.from(element.querySelectorAll(".top,h2,.english,.meaning,blockquote,dl,.file bdi"), x => x.textContent);
+    return {element, details:element.querySelector("details"), text:normalize(words.join(" "))};
+  });
+  const toggle = get("toggle");
+  let visible = cards;
+  function updateButton() {
+    toggle.disabled = !visible.length;
+    toggle.textContent = visible.length && visible.every(card => card.details.open)
+      ? "إخفاء إجابات النتائج" : "كشف إجابات النتائج";
+  }
+  function refresh() {
+    const query = normalize(get("search").value.trim());
+    const group = get("group").value, level = get("level").value;
+    visible = cards.filter(card => {
+      const meta = card.element.dataset;
+      const matched = /^[0-9]+$/.test(query) ? Number(meta.number) === Number(query)
+        : query.split(/\s+/).every(word => card.text.includes(word));
+      card.element.hidden = !matched || (group !== "" && meta.group !== group) || (level !== "" && meta.level !== level);
+      if (card.element.hidden) card.details.open = false;
+      return !card.element.hidden;
+    });
+    get("count").textContent = "الحالات المعروضة " + visible.length.toLocaleString("ar-EG") + " من " + cards.length.toLocaleString("ar-EG");
+    get("empty").hidden = visible.length > 0;
+    updateButton();
+  }
+  get("filters").onsubmit = event => event.preventDefault();
+  get("filters").onreset = () => setTimeout(refresh, 0);
+  get("filters").oninput = refresh;
+  toggle.onclick = () => {
+    const open = !visible.every(card => card.details.open);
+    visible.forEach(card => card.details.open = open);
+    updateButton();
+  };
+  cards.forEach(card => card.details.addEventListener("toggle", updateButton));
+  get("filters").hidden = toggle.hidden = false;
+  refresh();
+})();
+</script>
+</body>
+</html>
